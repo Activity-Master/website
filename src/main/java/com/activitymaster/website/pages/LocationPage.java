@@ -12,15 +12,12 @@ import com.jwebmp.webawesome.components.button.Appearance;
 
 @NgComponent("am-location")
 @NgRoutable(path = "location")
-public class LocationPage extends WebsitePage<LocationPage> implements INgComponent<LocationPage>
-{
-    public LocationPage()
-    {
+public class LocationPage extends WebsitePage<LocationPage> implements INgComponent<LocationPage> {
+    public LocationPage() {
         buildPage();
     }
 
-    private void buildPage()
-    {
+    private void buildPage() {
         var layout = new WaStack<>();
         layout.setGap(PageSize.ExtraLarge);
         getMain().add(layout);
@@ -38,17 +35,18 @@ public class LocationPage extends WebsitePage<LocationPage> implements INgCompon
         layout.add(buildCallToAction());
     }
 
-    private WaStack<?> buildHero()
-    {
+    private WaStack<?> buildHero() {
         var hero = new WaStack<>();
         hero.setGap(PageSize.Large);
         hero.addClass("hero-banner");
 
         hero.add(captionText("FSDM DOMAIN"));
         hero.add(headingText("h1", "xl", "Address & Geography"));
-        hero.add(bodyTextHtml(brandCode("Address") + " stores concrete or logical contact/place values. " +
-                brandCode("Geography") + " stores bounded places, jurisdictions, regions, and geographic areas. " +
-                "Together they answer every &#8220;where&#8221; question without conflating contact points with territories.", "l"));
+        hero.add(bodyTextHtml(
+                brandCode("Address") + " stores concrete or logical contact/place values. " + brandCode("Geography")
+                        + " stores bounded places, jurisdictions, regions, and geographic areas. "
+                        + "Together they answer every &#8220;where&#8221; question without conflating contact points with territories.",
+                "l"));
 
         var tags = new WaCluster<>();
         tags.setGap(PageSize.Small);
@@ -63,34 +61,44 @@ public class LocationPage extends WebsitePage<LocationPage> implements INgCompon
         return hero;
     }
 
-    private WaStack<?> buildOverview()
-    {
+    private WaStack<?> buildOverview() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(bodyTextHtml("ActivityMaster intentionally separates place information into two cleaner concepts:", "m"));
+        content.add(bodyTextHtml(
+                "ActivityMaster intentionally separates place information into two cleaner concepts:", "m"));
 
-        content.add(bodyTextHtml(brandCode("Address") + " &#8212; concrete or logical values such as street addresses, " +
-                "postal addresses, telephone numbers, SWIFT identifiers, office rooms, delivery points, or other contactable points.", "m"));
+        content.add(bodyTextHtml(
+                brandCode("Address") + " &#8212; concrete or logical values such as street addresses, "
+                        + "postal addresses, telephone numbers, SWIFT identifiers, office rooms, delivery points, or other contactable points.",
+                "m"));
 
-        content.add(bodyTextHtml(brandCode("Geography") + " &#8212; countries, provinces, cities, counties, regions, " +
-                "jurisdictions, market areas, and other bounded places.", "m"));
+        content.add(bodyTextHtml(
+                brandCode("Geography") + " &#8212; countries, provinces, cities, counties, regions, "
+                        + "jurisdictions, market areas, and other bounded places.",
+                "m"));
 
-        content.add(bodyTextHtml("This keeps the model practical without recreating a large number of " +
-                "address-component tables too early. The split also prevents address values from carrying " +
-                "legal, regional, or hierarchical geography responsibilities.", "m"));
+        content.add(bodyTextHtml(
+                "This keeps the model practical without recreating a large number of "
+                        + "address-component tables too early. The split also prevents address values from carrying "
+                        + "legal, regional, or hierarchical geography responsibilities.",
+                "m"));
 
-        return buildSection("OVERVIEW", "What Are Address & Geography?",
+        return buildSection(
+                "OVERVIEW",
+                "What Are Address & Geography?",
                 "The place layer of the model &#8212; separating contactable points from bounded territories.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildWhySplit()
-    {
+    private WaStack<?> buildWhySplit() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(bodyTextHtml("A single business phrase like &#8220;where something happens&#8221; can mean very different things:", "m"));
+        content.add(bodyTextHtml(
+                "A single business phrase like &#8220;where something happens&#8221; can mean very different things:",
+                "m"));
 
         var grid = new WaGrid<>();
         grid.setMinColumnSize("16rem");
@@ -102,17 +110,20 @@ public class LocationPage extends WebsitePage<LocationPage> implements INgCompon
         grid.add(featureCard("Incorporation", "In which country is this party incorporated?", "Geography"));
         grid.add(featureCard("Governing Law", "Which jurisdiction governs an agreement?", "Geography"));
         grid.add(featureCard("Product Region", "Which region is a product offered in?", "Geography"));
-        grid.add(featureCard("Asset Storage", "Where is a physical asset stored?", "Address if exact; Geography if broad area"));
+        grid.add(featureCard(
+                "Asset Storage", "Where is a physical asset stored?", "Address if exact; Geography if broad area"));
 
         content.add(grid);
 
-        return buildSection("WHY THE SPLIT", "Different Questions, Different Concepts",
+        return buildSection(
+                "WHY THE SPLIT",
+                "Different Questions, Different Concepts",
                 "Separating contact points from territories prevents semantic collisions.",
-                true, content);
+                true,
+                content);
     }
 
-    private WaStack<?> buildMentalModel()
-    {
+    private WaStack<?> buildMentalModel() {
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
 
@@ -143,13 +154,15 @@ public class LocationPage extends WebsitePage<LocationPage> implements INgCompon
                       EventXGeography
                 """));
 
-        return buildSection("MENTAL MODEL", "Place Domain Map",
+        return buildSection(
+                "MENTAL MODEL",
+                "Place Domain Map",
                 "Every place concept routes through either Address or Geography.",
-                true, content);
+                true,
+                content);
     }
 
-    private WaStack<?> buildEntityCatalogue()
-    {
+    private WaStack<?> buildEntityCatalogue() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
@@ -158,32 +171,56 @@ public class LocationPage extends WebsitePage<LocationPage> implements INgCompon
         grid.setGap(PageSize.Medium);
 
         grid.add(featureCard("Address", "Stores the address/contact/logical-place value.", "Encrypted at rest"));
-        grid.add(featureCard("Geography", "Stores a named geographic or jurisdictional area.", "Country, city, region"));
-        grid.add(featureCard("AddressXClassification", "Adds address semantics: component meaning, validation status, usage.", "Flexible classification bridge"));
-        grid.add(featureCard("AddressXGeography", "Connects an address to its city, region, country, or jurisdiction.", "Located In, Serves"));
-        grid.add(featureCard("AddressXResourceItem", "Links documents or artefacts to an address.", "Proof, supporting docs"));
-        grid.add(featureCard("GeographyXClassification", "Classifies geography type, role, jurisdiction category.", "Flexible classification bridge"));
-        grid.add(featureCard("GeographyXGeography", "Creates geographic hierarchy: country \u2192 province \u2192 city.", "Contains, Is Part Of"));
-        grid.add(featureCard("GeographyXResourceItem", "Links maps, permits, certificates to a geography.", "Supporting resources"));
-        grid.add(featureCard("InvolvedPartyXAddress", "Assigns an address to a party.", "Mailing, residential, business"));
+        grid.add(
+                featureCard("Geography", "Stores a named geographic or jurisdictional area.", "Country, city, region"));
+        grid.add(featureCard(
+                "AddressXClassification",
+                "Adds address semantics: component meaning, validation status, usage.",
+                "Flexible classification bridge"));
+        grid.add(featureCard(
+                "AddressXGeography",
+                "Connects an address to its city, region, country, or jurisdiction.",
+                "Located In, Serves"));
+        grid.add(featureCard(
+                "AddressXResourceItem", "Links documents or artefacts to an address.", "Proof, supporting docs"));
+        grid.add(featureCard(
+                "GeographyXClassification",
+                "Classifies geography type, role, jurisdiction category.",
+                "Flexible classification bridge"));
+        grid.add(featureCard(
+                "GeographyXGeography",
+                "Creates geographic hierarchy: country \u2192 province \u2192 city.",
+                "Contains, Is Part Of"));
+        grid.add(featureCard(
+                "GeographyXResourceItem", "Links maps, permits, certificates to a geography.", "Supporting resources"));
+        grid.add(featureCard(
+                "InvolvedPartyXAddress", "Assigns an address to a party.", "Mailing, residential, business"));
         grid.add(featureCard("EventXAddress", "Assigns address context to an event.", "Occurs At, Sends To"));
-        grid.add(featureCard("EventXGeography", "Assigns regional/jurisdictional context to an event.", "Occurs In, Has Tax Jurisdiction Of"));
-        grid.add(featureCard("GeographyHierarchyView", "Supports hierarchy browsing for geographic structures.", "View entity"));
+        grid.add(featureCard(
+                "EventXGeography",
+                "Assigns regional/jurisdictional context to an event.",
+                "Occurs In, Has Tax Jurisdiction Of"));
+        grid.add(featureCard(
+                "GeographyHierarchyView", "Supports hierarchy browsing for geographic structures.", "View entity"));
 
         content.add(grid);
 
-        return buildSection("ENTITIES", "Entity Catalogue",
+        return buildSection(
+                "ENTITIES",
+                "Entity Catalogue",
                 "The complete set of entities that make up the Address & Geography domain.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildAddressColumns()
-    {
+    private WaStack<?> buildAddressColumns() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(bodyTextHtml(brandCode("Address.Value") + " is encrypted at rest, making " +
-                brandCode("Address") + " the right target for contactable or personally identifying place values.", "m"));
+        content.add(bodyTextHtml(
+                brandCode("Address.Value") + " is encrypted at rest, making " + brandCode("Address")
+                        + " the right target for contactable or personally identifying place values.",
+                "m"));
 
         content.add(codeBlock("""
                 Address
@@ -204,18 +241,21 @@ public class LocationPage extends WebsitePage<LocationPage> implements INgCompon
         grid.add(featureCard("Postal Address", "PO Box 97, Johannesburg", "Link to Geography = Johannesburg"));
         grid.add(featureCard("Telephone Number", "881-4911", "Logical/contact address"));
         grid.add(featureCard("SWIFT Identifier", "Payment routing address", "Needs seed classification"));
-        grid.add(featureCard("Branch Address", "City Center location of Bank ABC", "Link region via AddressXGeography"));
+        grid.add(
+                featureCard("Branch Address", "City Center location of Bank ABC", "Link region via AddressXGeography"));
         grid.add(featureCard("Email Address", "user@example.com", "Logical contact point"));
 
         content.add(grid);
 
-        return buildSection("ADDRESS", "Address Core Structure",
+        return buildSection(
+                "ADDRESS",
+                "Address Core Structure",
                 "Concrete and logical contact values &#8212; encrypted, typed, and time-bounded.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildGeographyColumns()
-    {
+    private WaStack<?> buildGeographyColumns() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
@@ -244,26 +284,37 @@ public class LocationPage extends WebsitePage<LocationPage> implements INgCompon
 
         content.add(grid);
 
-        return buildSection("GEOGRAPHY", "Geography Core Structure",
+        return buildSection(
+                "GEOGRAPHY",
+                "Geography Core Structure",
                 "Named areas and territories &#8212; hierarchical, jurisdictional, and classifiable.",
-                true, content);
+                true,
+                content);
     }
 
-    private WaStack<?> buildMappingRules()
-    {
+    private WaStack<?> buildMappingRules() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(bodyTextHtml("Use " + brandCode("Address") + " when the value is something that can be " +
-                "contacted, delivered to, dialled, routed to, or read as a concrete point. " +
-                "Use " + brandCode("Geography") + " when the value is a bounded or named area.", "m"));
+        content.add(bodyTextHtml(
+                "Use " + brandCode("Address") + " when the value is something that can be "
+                        + "contacted, delivered to, dialled, routed to, or read as a concrete point. "
+                        + "Use "
+                        + brandCode("Geography") + " when the value is a bounded or named area.",
+                "m"));
 
         var grid = new WaGrid<>();
         grid.setMinColumnSize("16rem");
         grid.setGap(PageSize.Medium);
 
-        grid.add(featureCard("Contact / Place Value", "Address with ClassificationID = AddressTypes", "Street, postal, phone, SWIFT, email"));
-        grid.add(featureCard("Area / Territory", "Geography with ClassificationID = GeographyTypes", "Country, province, city, region"));
+        grid.add(featureCard(
+                "Contact / Place Value",
+                "Address with ClassificationID = AddressTypes",
+                "Street, postal, phone, SWIFT, email"));
+        grid.add(featureCard(
+                "Area / Territory",
+                "Geography with ClassificationID = GeographyTypes",
+                "Country, province, city, region"));
         grid.add(featureCard("Address in a City", "AddressXGeography", "Value = Located In"));
         grid.add(featureCard("Geography Hierarchy", "GeographyXGeography", "Value = Contains / Is Part Of"));
         grid.add(featureCard("Party Address", "InvolvedPartyXAddress", "Mailing, Residential, Contact Number"));
@@ -272,13 +323,11 @@ public class LocationPage extends WebsitePage<LocationPage> implements INgCompon
 
         content.add(grid);
 
-        return buildSection("MAPPING", "Mapping Rules",
-                "Guidelines for choosing between Address and Geography.",
-                false, content);
+        return buildSection(
+                "MAPPING", "Mapping Rules", "Guidelines for choosing between Address and Geography.", false, content);
     }
 
-    private WaStack<?> buildRelationshipValues()
-    {
+    private WaStack<?> buildRelationshipValues() {
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
 
@@ -293,8 +342,10 @@ public class LocationPage extends WebsitePage<LocationPage> implements INgCompon
                     E -->|Has Tax Jurisdiction Of| G
                 """));
 
-        content.add(bodyTextHtml("Use " + brandCode("InvolvedPartyXAddress") + " with " +
-                brandCode("ClassificationID = InvolvedPartyAddressRoles") + " for party address roles:", "m"));
+        content.add(bodyTextHtml(
+                "Use " + brandCode("InvolvedPartyXAddress") + " with "
+                        + brandCode("ClassificationID = InvolvedPartyAddressRoles") + " for party address roles:",
+                "m"));
 
         var grid = new WaGrid<>();
         grid.setMinColumnSize("16rem");
@@ -311,13 +362,15 @@ public class LocationPage extends WebsitePage<LocationPage> implements INgCompon
 
         content.add(grid);
 
-        return buildSection("RELATIONSHIPS", "Common Relationship Values",
+        return buildSection(
+                "RELATIONSHIPS",
+                "Common Relationship Values",
                 "Typed relationships between parties, events, addresses, and geographies.",
-                true, content);
+                true,
+                content);
     }
 
-    private WaStack<?> buildCodeExamples()
-    {
+    private WaStack<?> buildCodeExamples() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
@@ -357,19 +410,23 @@ public class LocationPage extends WebsitePage<LocationPage> implements INgCompon
                 partyAddr.setClassification(findClassification("InvolvedPartyAddressRoles"));
                 partyAddr.setValue("Mailing Address");"""));
 
-        return buildSection("EXAMPLES", "Code Examples",
+        return buildSection(
+                "EXAMPLES",
+                "Code Examples",
                 "Practical examples of creating addresses, geographies, and their relationships.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildCallToAction()
-    {
+    private WaStack<?> buildCallToAction() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(bodyText("Address and Geography connect to every other domain. " +
-                "Parties have addresses, events occur at places, products are available in regions, " +
-                "and rules govern jurisdictions.", "l"));
+        content.add(bodyText(
+                "Address and Geography connect to every other domain. "
+                        + "Parties have addresses, events occur at places, products are available in regions, "
+                        + "and rules govern jurisdictions.",
+                "l"));
 
         var ctas = new WaCluster<>();
         ctas.setGap(PageSize.Small);
@@ -379,9 +436,11 @@ public class LocationPage extends WebsitePage<LocationPage> implements INgCompon
         ctas.add(buildCta("Rules", "/rules", Variant.Brand, Appearance.Outlined));
         content.add(ctas);
 
-        return buildSection(null, "Explore Related Concepts",
+        return buildSection(
+                null,
+                "Explore Related Concepts",
                 "Seven domains. One canonical model. Infinite possibilities.",
-                true, content);
+                true,
+                content);
     }
 }
-

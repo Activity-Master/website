@@ -12,15 +12,12 @@ import com.jwebmp.webawesome.components.button.Appearance;
 
 @NgComponent("am-product")
 @NgRoutable(path = "product")
-public class ProductPage extends WebsitePage<ProductPage> implements INgComponent<ProductPage>
-{
-    public ProductPage()
-    {
+public class ProductPage extends WebsitePage<ProductPage> implements INgComponent<ProductPage> {
+    public ProductPage() {
         buildPage();
     }
 
-    private void buildPage()
-    {
+    private void buildPage() {
         var layout = new WaStack<>();
         layout.setGap(PageSize.ExtraLarge);
         getMain().add(layout);
@@ -37,18 +34,20 @@ public class ProductPage extends WebsitePage<ProductPage> implements INgComponen
         layout.add(buildCallToAction());
     }
 
-    private WaStack<?> buildHero()
-    {
+    private WaStack<?> buildHero() {
         var hero = new WaStack<>();
         hero.setGap(PageSize.Large);
         hero.addClass("hero-banner");
 
         hero.add(captionText("FSDM DOMAIN"));
         hero.add(headingText("h1", "xl", "Product"));
-        hero.add(bodyTextHtml("A " + brandCode("good") + ", " + brandCode("service") + ", " +
-                brandCode("financial offering") + ", " + brandCode("access channel") + ", or other " +
-                brandCode("marketable capability") + " that can be offered, sold, purchased, maintained, or tracked. " +
-                "Product describes the shelf item; " + brandCode("Arrangement") + " records the agreed deal.", "l"));
+        hero.add(bodyTextHtml(
+                "A " + brandCode("good") + ", " + brandCode("service") + ", " + brandCode("financial offering")
+                        + ", " + brandCode("access channel") + ", or other " + brandCode("marketable capability")
+                        + " that can be offered, sold, purchased, maintained, or tracked. "
+                        + "Product describes the shelf item; "
+                        + brandCode("Arrangement") + " records the agreed deal.",
+                "l"));
 
         var tags = new WaCluster<>();
         tags.setGap(PageSize.Small);
@@ -62,29 +61,36 @@ public class ProductPage extends WebsitePage<ProductPage> implements INgComponen
         return hero;
     }
 
-    private WaStack<?> buildOverview()
-    {
+    private WaStack<?> buildOverview() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(bodyTextHtml("Products describe " + brandCode("what is available to the market") +
-                " or " + brandCode("what the institution manages") + " about goods and services. " +
-                "They are not the customer's executed contract &#8212; that belongs to " +
-                brandCode("Arrangement") + ".", "m"));
+        content.add(bodyTextHtml(
+                "Products describe " + brandCode("what is available to the market") + " or "
+                        + brandCode("what the institution manages") + " about goods and services. "
+                        + "They are not the customer's executed contract &#8212; that belongs to "
+                        + brandCode("Arrangement")
+                        + ".",
+                "m"));
 
-        content.add(bodyTextHtml("ActivityMaster products include: " +
-                brandCode("deposit products") + ", " + brandCode("access services") + " (cards, electronic), " +
-                brandCode("finance services") + " (loans, credit), " + brandCode("trading services") + ", " +
-                brandCode("information services") + " (reporting, reconciliation), and " +
-                brandCode("support services") + " (advisory, maintenance, processing).", "m"));
+        content.add(bodyTextHtml(
+                "ActivityMaster products include: " + brandCode("deposit products")
+                        + ", " + brandCode("access services") + " (cards, electronic), " + brandCode("finance services")
+                        + " (loans, credit), " + brandCode("trading services") + ", "
+                        + brandCode("information services")
+                        + " (reporting, reconciliation), and " + brandCode("support services")
+                        + " (advisory, maintenance, processing).",
+                "m"));
 
-        return buildSection("OVERVIEW", "What Are Products?",
+        return buildSection(
+                "OVERVIEW",
+                "What Are Products?",
                 "The catalogue of goods, services, and offerings &#8212; what the business delivers.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildMentalModel()
-    {
+    private WaStack<?> buildMentalModel() {
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
 
@@ -116,13 +122,15 @@ public class ProductPage extends WebsitePage<ProductPage> implements INgComponen
                       EventXProduct
                 """));
 
-        return buildSection("MENTAL MODEL", "Product Domain Map",
+        return buildSection(
+                "MENTAL MODEL",
+                "Product Domain Map",
                 "Products connect to parties, rules, events, and resources through typed relationships.",
-                true, content);
+                true,
+                content);
     }
 
-    private WaStack<?> buildProductTypes()
-    {
+    private WaStack<?> buildProductTypes() {
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
 
@@ -151,22 +159,38 @@ public class ProductPage extends WebsitePage<ProductPage> implements INgComponen
         grid.setMinColumnSize("16rem");
         grid.setGap(PageSize.Medium);
 
-        grid.add(featureCard("Deposit Products", "Fixed term, demand, and special deposits.", "Checking, savings, time deposits"));
-        grid.add(featureCard("Finance Services", "Letters of credit, lines of credit, term loans, leasing.", "Lending and credit products"));
-        grid.add(featureCard("Access Services", "Debit cards, credit cards, electronic, passbook, draft.", "How customers access products"));
-        grid.add(featureCard("Trading Services", "Sale, repurchase, exchange, rights, securities lending.", "Market-facing trading"));
-        grid.add(featureCard("Information Services", "Account maintenance, reporting, reconciliation, agent services.", "Data and reporting products"));
-        grid.add(featureCard("Support Services", "Advisory, maintenance, processing, outsourcing.", "Operational support"));
+        grid.add(featureCard(
+                "Deposit Products", "Fixed term, demand, and special deposits.", "Checking, savings, time deposits"));
+        grid.add(featureCard(
+                "Finance Services",
+                "Letters of credit, lines of credit, term loans, leasing.",
+                "Lending and credit products"));
+        grid.add(featureCard(
+                "Access Services",
+                "Debit cards, credit cards, electronic, passbook, draft.",
+                "How customers access products"));
+        grid.add(featureCard(
+                "Trading Services",
+                "Sale, repurchase, exchange, rights, securities lending.",
+                "Market-facing trading"));
+        grid.add(featureCard(
+                "Information Services",
+                "Account maintenance, reporting, reconciliation, agent services.",
+                "Data and reporting products"));
+        grid.add(featureCard(
+                "Support Services", "Advisory, maintenance, processing, outsourcing.", "Operational support"));
 
         content.add(grid);
 
-        return buildSection("TAXONOMY", "Product Type Hierarchy",
+        return buildSection(
+                "TAXONOMY",
+                "Product Type Hierarchy",
                 "Products are classified by their characteristics and market need &#8212; not by creating a table per type.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildLifecycle()
-    {
+    private WaStack<?> buildLifecycle() {
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
 
@@ -203,13 +227,15 @@ public class ProductPage extends WebsitePage<ProductPage> implements INgComponen
 
         content.add(grid);
 
-        return buildSection("LIFECYCLE", "Product Lifecycle",
+        return buildSection(
+                "LIFECYCLE",
+                "Product Lifecycle",
                 "From proposal to market availability to retirement &#8212; the full product journey.",
-                true, content);
+                true,
+                content);
     }
 
-    private WaStack<?> buildEntityCatalogue()
-    {
+    private WaStack<?> buildEntityCatalogue() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
@@ -217,24 +243,37 @@ public class ProductPage extends WebsitePage<ProductPage> implements INgComponen
         grid.setMinColumnSize("16rem");
         grid.setGap(PageSize.Medium);
 
-        grid.add(featureCard("Product", "Canonical product/service record with name, description, code.", "ProductID (UUID)"));
+        grid.add(featureCard(
+                "Product", "Canonical product/service record with name, description, code.", "ProductID (UUID)"));
         grid.add(featureCard("ProductType", "Major product taxonomy classification.", "Hierarchical type system"));
-        grid.add(featureCard("ProductXClassification", "Lifecycle, structure, return capability, market features.", "Flexible descriptors"));
-        grid.add(featureCard("ProductXProduct", "Package products, facilities, component links.", "Composition hierarchy"));
-        grid.add(featureCard("InvolvedPartyXProduct", "Parties that manage, market, sell, or supply products.", "Role-based relationships"));
-        grid.add(featureCard("RulesXProduct", "Eligibility, pricing, limits, and restrictions.", "Terms and conditions"));
-        grid.add(featureCard("ProductXResourceItem", "Prospectuses, media releases, documentation.", "Supporting resources"));
-        grid.add(featureCard("EventXProduct", "Events that maintain, advertise, or affect products.", "Activity linkage"));
+        grid.add(featureCard(
+                "ProductXClassification",
+                "Lifecycle, structure, return capability, market features.",
+                "Flexible descriptors"));
+        grid.add(featureCard(
+                "ProductXProduct", "Package products, facilities, component links.", "Composition hierarchy"));
+        grid.add(featureCard(
+                "InvolvedPartyXProduct",
+                "Parties that manage, market, sell, or supply products.",
+                "Role-based relationships"));
+        grid.add(featureCard(
+                "RulesXProduct", "Eligibility, pricing, limits, and restrictions.", "Terms and conditions"));
+        grid.add(featureCard(
+                "ProductXResourceItem", "Prospectuses, media releases, documentation.", "Supporting resources"));
+        grid.add(featureCard(
+                "EventXProduct", "Events that maintain, advertise, or affect products.", "Activity linkage"));
 
         content.add(grid);
 
-        return buildSection("ENTITIES", "Entity Catalogue",
+        return buildSection(
+                "ENTITIES",
+                "Entity Catalogue",
                 "The complete set of entities that make up the Product domain.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildStructureTypes()
-    {
+    private WaStack<?> buildStructureTypes() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
@@ -242,36 +281,46 @@ public class ProductPage extends WebsitePage<ProductPage> implements INgComponen
         grid.setMinColumnSize("16rem");
         grid.setGap(PageSize.Medium);
 
-        grid.add(featureCardHtml("Single Product",
+        grid.add(featureCardHtml(
+                "Single Product",
                 "Can be sold independently. May be related to product facilities.",
                 "Travellers cheque, personal loan, interest-bearing deposit"));
 
-        grid.add(featureCardHtml("Package Product",
+        grid.add(featureCardHtml(
+                "Package Product",
                 "Made up of at least two single products and any number of facilities.",
                 "Multi-option facility: credit line + letter of credit + overdraft"));
 
-        grid.add(featureCardHtml("Product Facility",
+        grid.add(featureCardHtml(
+                "Product Facility",
                 "Has a price and conditions, but must be related to a single or package product to be sold.",
                 "Statement facility sold only with an account-based product"));
 
         content.add(grid);
 
-        content.add(bodyTextHtml("Product composition uses " + brandCode("ProductXProduct") +
-                " to link parent/package products to their components and facilities.", "m"));
+        content.add(bodyTextHtml(
+                "Product composition uses " + brandCode("ProductXProduct")
+                        + " to link parent/package products to their components and facilities.",
+                "m"));
 
-        return buildSection("STRUCTURE", "Product Structure Types",
+        return buildSection(
+                "STRUCTURE",
+                "Product Structure Types",
                 "Products can stand alone, form packages, or act as facilities attached to other products.",
-                true, content);
+                true,
+                content);
     }
 
-    private WaStack<?> buildPartyRelationships()
-    {
+    private WaStack<?> buildPartyRelationships() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(bodyTextHtml("Product-party relationships identify who participates in the product lifecycle. " +
-                "Use " + brandCode("InvolvedPartyXProduct") + " for this relationship direction. " +
-                "Customer purchases belong to " + brandCode("Arrangement") + ", not product-party ownership.", "m"));
+        content.add(bodyTextHtml(
+                "Product-party relationships identify who participates in the product lifecycle. " + "Use "
+                        + brandCode("InvolvedPartyXProduct") + " for this relationship direction. "
+                        + "Customer purchases belong to "
+                        + brandCode("Arrangement") + ", not product-party ownership.",
+                "m"));
 
         var grid = new WaGrid<>();
         grid.setMinColumnSize("16rem");
@@ -286,13 +335,15 @@ public class ProductPage extends WebsitePage<ProductPage> implements INgComponen
 
         content.add(grid);
 
-        return buildSection("PARTY ROLES", "Product and Involved Party",
+        return buildSection(
+                "PARTY ROLES",
+                "Product and Involved Party",
                 "Who markets, owns, manages, sells, supplies, and designs products.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildCodeExamples()
-    {
+    private WaStack<?> buildCodeExamples() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
@@ -302,36 +353,40 @@ public class ProductPage extends WebsitePage<ProductPage> implements INgComponen
                 product.setProductName("Personal Checking Account");
                 product.setProductDesc("Demand deposit account for day-to-day transactions.");
                 product.setProductCode("CHK001");
-                
+
                 // Assign type
                 ProductXProductType typeLink = new ProductXProductType_();
                 typeLink.setProduct(product);
                 typeLink.setProductType(findProductType("Demand Deposit"));
-                
+
                 // Set lifecycle to Available
                 ProductXClassification lifecycle = new ProductXClassification_();
                 lifecycle.setProduct(product);
                 lifecycle.setClassification(findClassification("ProductLifeCycleStatuses"));
                 lifecycle.setValue("Available Product");
-                
+
                 // Add an eligibility rule
                 RulesXProduct rule = new RulesXProduct_();
                 rule.setRules(findRule("Age >= 18"));
                 rule.setProduct(product);
                 rule.setValue("Eligibility Requirement");"""));
 
-        return buildSection("EXAMPLES", "Code Examples",
+        return buildSection(
+                "EXAMPLES",
+                "Code Examples",
                 "Practical examples of creating and configuring products.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildCallToAction()
-    {
+    private WaStack<?> buildCallToAction() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(bodyText("Products are sold through Arrangements, governed by Rules, and linked to Parties. " +
-                "Explore the related concepts.", "l"));
+        content.add(bodyText(
+                "Products are sold through Arrangements, governed by Rules, and linked to Parties. "
+                        + "Explore the related concepts.",
+                "l"));
 
         var ctas = new WaCluster<>();
         ctas.setGap(PageSize.Small);
@@ -341,8 +396,11 @@ public class ProductPage extends WebsitePage<ProductPage> implements INgComponen
         ctas.add(buildCta("Resource Item", "/resource-item", Variant.Neutral, Appearance.Outlined));
         content.add(ctas);
 
-        return buildSection(null, "Explore Related Concepts",
+        return buildSection(
+                null,
+                "Explore Related Concepts",
                 "Seven domains. One canonical model. Infinite possibilities.",
-                true, content);
+                true,
+                content);
     }
 }

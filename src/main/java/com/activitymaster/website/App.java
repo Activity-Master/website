@@ -21,10 +21,9 @@ public class App implements INgDataType<App> {
     }
 
     static void main() {
-        System.setProperty("HTTP_ENABLED","true");
+        System.setProperty("HTTP_ENABLED", "true");
         LogUtils.addConsoleLogger();
         IGuiceContext.registerModule("com.activitymaster.website");
         IGuiceContext.instance().inject();
     }
 }
-

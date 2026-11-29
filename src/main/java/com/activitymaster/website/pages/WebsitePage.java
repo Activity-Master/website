@@ -24,63 +24,53 @@ import org.apache.commons.text.StringEscapeUtils;
 
 @NgComponentReference(App.class)
 @NgComponentReference(RouterModuleConfig.class)
-public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J> implements INgComponent<J>, SpaceTokenCapable<J>, BorderTokenCapable<J>, TypographyTokenCapable<J>
-{
-    protected WebsitePage()
-    {
+public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
+        implements INgComponent<J>, SpaceTokenCapable<J>, BorderTokenCapable<J>, TypographyTokenCapable<J> {
+    protected WebsitePage() {
         addClass("website-content");
         addStyle("padding", "0 var(--wa-spacing-x-large) var(--wa-spacing-x-large) var(--wa-spacing-x-large)");
         addStyle("max-width", "72rem");
     }
 
     @SuppressWarnings("unchecked")
-    protected J getMain()
-    {
+    protected J getMain() {
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    protected J getAside()
-    {
+    protected J getAside() {
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setPageSize(PageSize pageSize)
-    {
+    public J setPageSize(PageSize pageSize) {
         return (J) this;
     }
 
     // ── Text helpers ──────────────────────────────────
 
-    protected String escapeAngular(String text)
-    {
-        if (text == null)
-        {
+    protected String escapeAngular(String text) {
+        if (text == null) {
             return null;
         }
         return StringEscapeUtils.escapeHtml4(text)
-                                .replace("@", "&#64;")
-                                .replace("{", "&#123;")
-                                .replace("}", "&#125;")
-                                .replace("[", "&#91;")
-                                .replace("]", "&#93;")
-                                .replace("(", "&#40;")
-                                .replace(")", "&#41;")
-                                .replace("*", "&#42;")
-                                .replace("_", "&#95;");
+                .replace("@", "&#64;")
+                .replace("{", "&#123;")
+                .replace("}", "&#125;")
+                .replace("[", "&#91;")
+                .replace("]", "&#93;")
+                .replace("(", "&#40;")
+                .replace(")", "&#41;")
+                .replace("*", "&#42;")
+                .replace("_", "&#95;");
     }
 
-    protected static String slugify(String text)
-    {
+    protected static String slugify(String text) {
         if (text == null) return null;
-        return text.toLowerCase()
-                   .replaceAll("[^a-z0-9]+", "-")
-                   .replaceAll("^-+|-+$", "");
+        return text.toLowerCase().replaceAll("[^a-z0-9]+", "-").replaceAll("^-+|-+$", "");
     }
 
-    protected WaText<?> headingText(String tag, String size, String text)
-    {
+    protected WaText<?> headingText(String tag, String size, String text) {
         var heading = new WaText<>();
         heading.setTag(tag);
         heading.setWaHeading(size);
@@ -88,8 +78,7 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         return heading;
     }
 
-    protected WaText<?> bodyText(String text, String size)
-    {
+    protected WaText<?> bodyText(String text, String size) {
         var body = new WaText<>();
         body.setTag("p");
         body.setWaBody(size == null || size.isBlank() ? "m" : size);
@@ -97,8 +86,7 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         return body;
     }
 
-    protected WaText<?> bodyTextHtml(String html, String size)
-    {
+    protected WaText<?> bodyTextHtml(String html, String size) {
         var body = new WaText<>();
         body.setTag("p");
         body.setWaBody(size == null || size.isBlank() ? "m" : size);
@@ -106,15 +94,13 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         return body;
     }
 
-    protected static String brandCode(String text)
-    {
-        return "<code class=\"wa-body-s\" style=\"color:color-mix(in srgb, var(--wa-color-brand) 70%, var(--wa-color-text));\">" +
-               text.replace("{", "&#123;").replace("}", "&#125;") +
-               "</code>";
+    protected static String brandCode(String text) {
+        return "<code class=\"wa-body-s\" style=\"color:color-mix(in srgb, var(--wa-color-brand) 70%, var(--wa-color-text));\">"
+                + text.replace("{", "&#123;").replace("}", "&#125;")
+                + "</code>";
     }
 
-    protected WaText<?> captionText(String text)
-    {
+    protected WaText<?> captionText(String text) {
         var caption = new WaText<>();
         caption.setTag("div");
         caption.setWaCaption("s");
@@ -125,8 +111,7 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
 
     // ── Component helpers ─────────────────────────────
 
-    protected WaTag<?> buildTag(String label, Variant variant)
-    {
+    protected WaTag<?> buildTag(String label, Variant variant) {
         WaTag<?> tag = new WaTag<>();
         tag.setText(escapeAngular(label));
         tag.setVariant(variant);
@@ -134,11 +119,9 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         return tag;
     }
 
-    protected WaButton<?> buildCta(String label, String route, Variant variant, Appearance appearance)
-    {
+    protected WaButton<?> buildCta(String label, String route, Variant variant, Appearance appearance) {
         WaButton<?> button = new WaButton<>(escapeAngular(label), variant);
-        if (appearance != null)
-        {
+        if (appearance != null) {
             button.setAppearance(appearance);
         }
         var absoluteRoute = route.startsWith("/") ? route : "/" + route;
@@ -146,8 +129,7 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         return button;
     }
 
-    protected WaCard<?> featureCard(String title, String body, String note)
-    {
+    protected WaCard<?> featureCard(String title, String body, String note) {
         var card = new WaCard<>();
         card.setAppearance(Appearance.Outlined);
         card.addClass("feature-card");
@@ -163,8 +145,7 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         bodyCopy.addClass("feature-card-body");
         bodyCopy.setWaColorText("quiet");
         stack.add(bodyCopy);
-        if (note != null && !note.isBlank())
-        {
+        if (note != null && !note.isBlank()) {
             var noteText = captionText(note);
             noteText.addClass("feature-card-body");
             noteText.addClass("feature-card-note");
@@ -175,8 +156,7 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         return card;
     }
 
-    protected WaCard<?> featureCardHtml(String title, String bodyHtml, String note)
-    {
+    protected WaCard<?> featureCardHtml(String title, String bodyHtml, String note) {
         var card = new WaCard<>();
         card.setAppearance(Appearance.Outlined);
         card.addClass("feature-card");
@@ -192,8 +172,7 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         bodyCopy.addClass("feature-card-body");
         bodyCopy.setWaColorText("quiet");
         stack.add(bodyCopy);
-        if (note != null && !note.isBlank())
-        {
+        if (note != null && !note.isBlank()) {
             var noteText = bodyTextHtml(note, "s");
             noteText.setTag("div");
             noteText.addClass("feature-card-body");
@@ -207,16 +186,17 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
 
     // ── Section helpers ───────────────────────────────
 
-    protected WaStack section(String eyebrow, String title, String subtitle,
-                              com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> content)
-    {
+    protected WaStack section(
+            String eyebrow,
+            String title,
+            String subtitle,
+            com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> content) {
         var section = new WaStack<>();
         section.setGap(PageSize.Medium);
         section.addClass("content-section");
 
         String idSource = eyebrow != null && !eyebrow.isBlank() ? eyebrow : title;
-        if (idSource != null && !idSource.isBlank())
-        {
+        if (idSource != null && !idSource.isBlank()) {
             section.setID(slugify(idSource));
         }
 
@@ -224,29 +204,24 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         divider.addClass("section-divider");
         section.add(divider);
         section.add(sectionHeader(eyebrow, title, subtitle));
-        if (content != null)
-        {
+        if (content != null) {
             section.add(content);
         }
         return section;
     }
 
-    protected WaStack sectionHeader(String eyebrow, String title, String subtitle)
-    {
+    protected WaStack sectionHeader(String eyebrow, String title, String subtitle) {
         var header = new WaStack<>();
         header.setGap(PageSize.Small);
-        if (eyebrow != null && !eyebrow.isBlank())
-        {
+        if (eyebrow != null && !eyebrow.isBlank()) {
             var eyebrowText = captionText(eyebrow);
             eyebrowText.addClass("hero-eyebrow");
             header.add(eyebrowText);
         }
-        if (title != null && !title.isBlank())
-        {
+        if (title != null && !title.isBlank()) {
             header.add(headingText("h2", "l", title));
         }
-        if (subtitle != null && !subtitle.isBlank())
-        {
+        if (subtitle != null && !subtitle.isBlank()) {
             var subtitleText = bodyText(subtitle, "m");
             subtitleText.setWaColorText("quiet");
             header.add(subtitleText);
@@ -254,17 +229,18 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         return header;
     }
 
-    protected WaStack buildSection(String eyebrow, String title, String subtitle,
-                                   boolean alt,
-                                   com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> content)
-    {
+    protected WaStack buildSection(
+            String eyebrow,
+            String title,
+            String subtitle,
+            boolean alt,
+            com.jwebmp.core.base.interfaces.IComponentHierarchyBase<?, ?> content) {
         return section(eyebrow, title, subtitle, content);
     }
 
     // ── Diagram helpers ──────────────────────────────
 
-    protected DivSimple<?> mermaidDiagram(String mermaidCode)
-    {
+    protected DivSimple<?> mermaidDiagram(String mermaidCode) {
         var wrapper = new DivSimple<>();
         wrapper.addClass("mermaid-diagram");
         wrapper.addStyle("overflow-x", "auto");
@@ -285,8 +261,7 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         return wrapper;
     }
 
-    protected DivSimple<?> mermaidDiagramWithTitle(String title, String mermaidCode)
-    {
+    protected DivSimple<?> mermaidDiagramWithTitle(String title, String mermaidCode) {
         var wrapper = new DivSimple<>();
         wrapper.addClass("mermaid-diagram-wrapper");
         var label = captionText(title);
@@ -298,13 +273,11 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
 
     // ── Code block helpers ────────────────────────────
 
-    protected DivSimple<?> codeBlock(String code)
-    {
+    protected DivSimple<?> codeBlock(String code) {
         return codeBlock(code, "java");
     }
 
-    protected DivSimple<?> codeBlock(String code, String language)
-    {
+    protected DivSimple<?> codeBlock(String code, String language) {
         var md = new Markdown<>("```" + language + "\n" + code + "\n```");
         md.setClipboard(true);
         md.addClass("code-block");
@@ -312,13 +285,11 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         return md;
     }
 
-    protected DivSimple<?> codeBlockWithTitle(String title, String code)
-    {
+    protected DivSimple<?> codeBlockWithTitle(String title, String code) {
         return codeBlockWithTitle(title, code, "java");
     }
 
-    protected DivSimple<?> codeBlockWithTitle(String title, String code, String language)
-    {
+    protected DivSimple<?> codeBlockWithTitle(String title, String code, String language) {
         var details = new WaDetails<>();
         details.setSummary(title);
         details.addClass("code-details");
@@ -331,9 +302,7 @@ public abstract class WebsitePage<J extends WebsitePage<J>> extends DivSimple<J>
         return details;
     }
 
-    protected WaDivider<?> divider()
-    {
+    protected WaDivider<?> divider() {
         return new WaDivider<>();
     }
 }
-

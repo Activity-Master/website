@@ -15,10 +15,9 @@ import java.util.List;
 
 @NgComponent(value = "markdown-clipboard-button")
 @NgImportReference(value = "Input", reference = "@angular/core")
-public class MarkdownClipboardButton extends DivSimple<MarkdownClipboardButton> implements INgComponent<MarkdownClipboardButton>
-{
-    public MarkdownClipboardButton()
-    {
+public class MarkdownClipboardButton extends DivSimple<MarkdownClipboardButton>
+        implements INgComponent<MarkdownClipboardButton> {
+    public MarkdownClipboardButton() {
         var btn = new WaButton<>();
         btn.setVariant(Variant.Neutral);
         btn.setAppearance(Appearance.Plain);
@@ -34,8 +33,7 @@ public class MarkdownClipboardButton extends DivSimple<MarkdownClipboardButton> 
     }
 
     @Override
-    public List<String> fields()
-    {
+    public List<String> fields() {
         var f = new ArrayList<String>();
         f.add("@Input() textToCopy: string = '';");
         f.add("copied = false;");
@@ -43,8 +41,7 @@ public class MarkdownClipboardButton extends DivSimple<MarkdownClipboardButton> 
     }
 
     @Override
-    public List<String> methods()
-    {
+    public List<String> methods() {
         var m = new ArrayList<String>();
         m.add("""
                 onCopy() {
@@ -58,4 +55,3 @@ public class MarkdownClipboardButton extends DivSimple<MarkdownClipboardButton> 
         return m;
     }
 }
-

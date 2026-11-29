@@ -56,7 +56,11 @@ import java.util.List;
 @NgBootImportReference(value = "LOCALE_ID", reference = "@angular/core")
 @NgBootImportReference(value = "registerLocaleData", reference = "@angular/common")
 @NgBootImportReference(value = "localeEnZa", reference = "@angular/common/locales/en-ZA", direct = true)
-@NgImportReference(value = "localeEnZa", reference = "@angular/common/locales/en-ZA", direct = true, wrapValueInBraces = false)
+@NgImportReference(
+        value = "localeEnZa",
+        reference = "@angular/common/locales/en-ZA",
+        direct = true,
+        wrapValueInBraces = false)
 @NgImportReference(value = "LOCALE_ID", reference = "@angular/core")
 @NgImportReference(value = "registerLocaleData", reference = "@angular/common")
 @NgImportReference(value = "signal", reference = "@angular/core")
@@ -67,14 +71,14 @@ import java.util.List;
 @NgComponentReference(value = WaToastDataService.class)
 @NgComponentReference(value = StatusService.class)
 @NgComponentReference(value = App.class)
-@NgComponentReference(value = InvolvedPartyPage.class,referenceOnly = true)
-@NgComponentReference(value = ArrangementPage.class,referenceOnly = true)
-@NgComponentReference(value = EventPage.class,referenceOnly = true)
-@NgComponentReference(value = ProductPage.class,referenceOnly = true)
-@NgComponentReference(value = ResourceItemPage.class,referenceOnly = true)
-@NgComponentReference(value = ClassificationsPage.class,referenceOnly = true)
-@NgComponentReference(value = RulesPage.class,referenceOnly = true)
-@NgComponentReference(value = LocationPage.class,referenceOnly = true)
+@NgComponentReference(value = InvolvedPartyPage.class, referenceOnly = true)
+@NgComponentReference(value = ArrangementPage.class, referenceOnly = true)
+@NgComponentReference(value = EventPage.class, referenceOnly = true)
+@NgComponentReference(value = ProductPage.class, referenceOnly = true)
+@NgComponentReference(value = ResourceItemPage.class, referenceOnly = true)
+@NgComponentReference(value = ClassificationsPage.class, referenceOnly = true)
+@NgComponentReference(value = RulesPage.class, referenceOnly = true)
+@NgComponentReference(value = LocationPage.class, referenceOnly = true)
 @NgComponentReference(RouterModuleConfig.class)
 public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<WebsiteBoot> {
     public WebsiteBoot() {
@@ -212,7 +216,8 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         versionBadge.setOnColour(Variant.Brand);
         versionBadge.setFillColour(Variant.Brand);
         versionBadge.addStyle("border", "2px solid var(--wa-color-brand-light)");
-        versionBadge.addStyle("box-shadow", "0 0 6px color-mix(in srgb, var(--wa-color-brand-normal) 40%, transparent)");
+        versionBadge.addStyle(
+                "box-shadow", "0 0 6px color-mix(in srgb, var(--wa-color-brand-normal) 40%, transparent)");
         versionBadge.addStyle("cursor", "pointer");
         versionBadge.addStyle("margin-inline-start", "var(--wa-space-m)");
         versionBadge.setText("3.0.0");
@@ -249,7 +254,8 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         popoverDesc.addStyle("margin-block-end", WaSpaceToken.SpaceS.var());
         popoverDesc.setFontSize(WaTypographyToken.FontSizeS);
         popoverDesc.addStyle("color", "var(--wa-color-neutral-700)");
-        popoverDesc.addAttribute("[innerText]", "app.useGradle() ? 'Add to your build.gradle:' : 'Add to your pom.xml:'");
+        popoverDesc.addAttribute(
+                "[innerText]", "app.useGradle() ? 'Add to your build.gradle:' : 'Add to your pom.xml:'");
         popoverContent.add(popoverDesc);
 
         var mavenMd = new Markdown<>("""
@@ -294,7 +300,8 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         authNote.addStyle("margin-block-start", WaSpaceToken.SpaceS.var());
         authNote.setFontSize(WaTypographyToken.FontSize2XS);
         authNote.addStyle("color", "var(--wa-color-neutral-600)");
-        authNote.setText("&#x1F511; GitHub Packages requires authentication — use a personal access token with <code>read:packages</code> scope.");
+        authNote.setText(
+                "&#x1F511; GitHub Packages requires authentication — use a personal access token with <code>read:packages</code> scope.");
         popoverContent.add(authNote);
 
         snapshotPopover.add(popoverContent);
@@ -341,8 +348,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         githubBtn.addClass("pseudo-product");
         githubBtn.addClass("product-github");
         githubBtn.setID("product-github");
-        githubBtn.add(new WaIcon<>("github").addAttribute("family", "brands")
-                                            .addAttribute("label", "GitHub"));
+        githubBtn.add(new WaIcon<>("github").addAttribute("family", "brands").addAttribute("label", "GitHub"));
         secondary.add(githubBtn);
         WaTooltip<?> githubTip = new WaTooltip<>();
         githubTip.setForId("product-github");
@@ -356,7 +362,9 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         starBtn.addClass("pseudo-product");
         starBtn.addClass("product-star");
         starBtn.setID("product-star");
-        starBtn.add(new WaIcon<>("star").addAttribute("family", "sharp-duotone").addAttribute("label", "Star this Repository"));
+        starBtn.add(new WaIcon<>("star")
+                .addAttribute("family", "sharp-duotone")
+                .addAttribute("label", "Star this Repository"));
         secondary.add(starBtn);
         WaTooltip<?> starTip = new WaTooltip<>();
         starTip.setForId("product-star");
@@ -370,7 +378,9 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         docsBtn.addClass("pseudo-product");
         docsBtn.addClass("product-docs");
         docsBtn.setID("product-docs");
-        docsBtn.add(new WaIcon<>("brain-circuit").addAttribute("family", "sharp-duotone").addAttribute("label", "AI Skills Repository"));
+        docsBtn.add(new WaIcon<>("brain-circuit")
+                .addAttribute("family", "sharp-duotone")
+                .addAttribute("label", "AI Skills Repository"));
         secondary.add(docsBtn);
         WaTooltip<?> docsTip = new WaTooltip<>();
         docsTip.setForId("product-docs");
@@ -384,8 +394,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         patreonBtn.addClass("pseudo-product");
         patreonBtn.addClass("product-patreon");
         patreonBtn.setID("product-patreon");
-        patreonBtn.add(new WaIcon<>("patreon").addAttribute("family", "brands")
-                                              .addAttribute("label", "Patreon"));
+        patreonBtn.add(new WaIcon<>("patreon").addAttribute("family", "brands").addAttribute("label", "Patreon"));
         secondary.add(patreonBtn);
         WaTooltip<?> patreonTip = new WaTooltip<>();
         patreonTip.setForId("product-patreon");
@@ -610,13 +619,10 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         add(page);
     }
 
-    private static WaTreeItem<?> createRouterTreeItem(String path, String text, String icon)
-    {
+    private static WaTreeItem<?> createRouterTreeItem(String path, String text, String icon) {
         WaTreeItem<?> item = new WaTreeItem<>();
-        if (path != null)
-        {
-            if (!path.startsWith("/"))
-            {
+        if (path != null) {
+            if (!path.startsWith("/")) {
                 path = "/" + path;
             }
 
@@ -624,20 +630,18 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
             item.add(link);
             link.addAttribute("routerLink", path);
             link.setRenderTextBeforeChildren(false);
-            if (icon != null)
-            {
-                WaIcon<?> waIcon = new WaIcon<>(icon).addClass("wa-gap-1").addStyle("color", "var(--wa-color-brand-on-normal)");
+            if (icon != null) {
+                WaIcon<?> waIcon =
+                        new WaIcon<>(icon).addClass("wa-gap-1").addStyle("color", "var(--wa-color-brand-on-normal)");
                 waIcon.setFamily("sharp-duotone");
                 link.add(waIcon);
             }
             link.setText("&nbsp;" + text);
-        }
-        else
-        {
+        } else {
             item.setRenderTextBeforeChildren(false);
-            if (icon != null)
-            {
-                WaIcon<?> waIcon = new WaIcon<>(icon).addClass("wa-gap-1").addStyle("color", "var(--wa-color-brand-on-normal)");
+            if (icon != null) {
+                WaIcon<?> waIcon =
+                        new WaIcon<>(icon).addClass("wa-gap-1").addStyle("color", "var(--wa-color-brand-on-normal)");
                 waIcon.setFamily("sharp-duotone");
                 item.add(waIcon);
             }
@@ -646,17 +650,16 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         return item;
     }
 
-    private static WaTreeItem<?> createExternalTreeItem(String url, String text, String icon)
-    {
+    private static WaTreeItem<?> createExternalTreeItem(String url, String text, String icon) {
         WaTreeItem<?> item = new WaTreeItem<>();
         Link<?> link = new Link<>("#");
         item.add(link);
         link.addAttribute("href", url);
         link.addAttribute("target", "activitymaster-external");
         link.setRenderTextBeforeChildren(false);
-        if (icon != null)
-        {
-            WaIcon<?> waIcon = new WaIcon<>(icon).addClass("wa-gap-1").addStyle("color", "var(--wa-color-brand-on-normal)");
+        if (icon != null) {
+            WaIcon<?> waIcon =
+                    new WaIcon<>(icon).addClass("wa-gap-1").addStyle("color", "var(--wa-color-brand-on-normal)");
             waIcon.setFamily("sharp-duotone");
             link.add(waIcon);
         }
@@ -668,8 +671,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
      * Creates a small status badge dot that reflects the health status of a service.
      * Uses Angular attribute binding to dynamically set the variant based on status.
      */
-    private static WaBadge<?> createStatusBadge(String serviceName)
-    {
+    private static WaBadge<?> createStatusBadge(String serviceName) {
         WaBadge<?> badge = new WaBadge<>();
         badge.setPill(true);
         badge.addAttribute("[attr.variant]", "statusService.getStatusVariant('" + serviceName + "')");
@@ -700,7 +702,10 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
 
         WaIcon<?> warn = new WaIcon<>("exclamation");
         warn.addAttribute("family", "solid");
-        warn.addAttribute("*ngIf", "statusService.getServiceStatus('" + serviceName + "') === 'DEGRADED' || statusService.getServiceStatus('" + serviceName + "') === 'WARNING'");
+        warn.addAttribute(
+                "*ngIf",
+                "statusService.getServiceStatus('" + serviceName
+                        + "') === 'DEGRADED' || statusService.getServiceStatus('" + serviceName + "') === 'WARNING'");
         badge.add(warn);
 
         WaIcon<?> quest = new WaIcon<>("question");
@@ -715,8 +720,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
      * Creates a tooltip for a product button that shows the health status from the StatusService.
      * The tooltip targets the button's ID rather than the small badge, ensuring reliable display.
      */
-    private static WaTooltip<?> createStatusTooltip(String buttonId, String serviceName)
-    {
+    private static WaTooltip<?> createStatusTooltip(String buttonId, String serviceName) {
         WaTooltip<?> tooltip = new WaTooltip<>();
         tooltip.setForId(buttonId);
         tooltip.addAttribute("placement", "bottom");
@@ -806,7 +810,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
                     const asidePath = this.asideRoutes[primaryPath];
                     const currentAside = parsedUrl.root.children['aside'];
                     const currentAsidePath = currentAside?.segments?.map((s: any) => s.path).join('/') || null;
-                    
+
                     if (asidePath && currentAsidePath !== asidePath) {
                         this._asideNavigating = true;
                         const asideSegments = asidePath.split('/');
@@ -827,6 +831,4 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
                 });""");
         return init;
     }
-
 }
-

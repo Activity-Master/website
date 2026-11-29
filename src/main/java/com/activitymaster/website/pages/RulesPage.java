@@ -12,15 +12,12 @@ import com.jwebmp.webawesome.components.button.Appearance;
 
 @NgComponent("am-rules")
 @NgRoutable(path = "rules")
-public class RulesPage extends WebsitePage<RulesPage> implements INgComponent<RulesPage>
-{
-    public RulesPage()
-    {
+public class RulesPage extends WebsitePage<RulesPage> implements INgComponent<RulesPage> {
+    public RulesPage() {
         buildPage();
     }
 
-    private void buildPage()
-    {
+    private void buildPage() {
         var layout = new WaStack<>();
         layout.setGap(PageSize.ExtraLarge);
         getMain().add(layout);
@@ -38,18 +35,19 @@ public class RulesPage extends WebsitePage<RulesPage> implements INgComponent<Ru
         layout.add(buildCallToAction());
     }
 
-    private WaStack<?> buildHero()
-    {
+    private WaStack<?> buildHero() {
         var hero = new WaStack<>();
         hero.setGap(PageSize.Large);
         hero.addClass("hero-banner");
 
         hero.add(captionText("FSDM DOMAIN"));
         hero.add(headingText("h1", "xl", "Rules"));
-        hero.add(bodyTextHtml("Reusable business requirements: " + brandCode("limits") + ", " +
-                brandCode("thresholds") + ", " + brandCode("eligibility criteria") + ", " +
-                brandCode("prices") + ", " + brandCode("rates") + ", " + brandCode("permissions") +
-                ", and " + brandCode("timing controls") + " that govern how business is conducted across all domains.", "l"));
+        hero.add(bodyTextHtml(
+                "Reusable business requirements: " + brandCode("limits") + ", " + brandCode("thresholds")
+                        + ", " + brandCode("eligibility criteria") + ", " + brandCode("prices")
+                        + ", " + brandCode("rates") + ", " + brandCode("permissions") + ", and "
+                        + brandCode("timing controls") + " that govern how business is conducted across all domains.",
+                "l"));
 
         var tags = new WaCluster<>();
         tags.setGap(PageSize.Small);
@@ -63,32 +61,43 @@ public class RulesPage extends WebsitePage<RulesPage> implements INgComponent<Ru
         return hero;
     }
 
-    private WaStack<?> buildOverview()
-    {
+    private WaStack<?> buildOverview() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(bodyTextHtml("Rules are where ActivityMaster stores the business meaning behind statements like: " +
-                brandCode("initial investment amount must be at least R5,000") + ", " +
-                brandCode("grace period is 15 days") + ", " +
-                brandCode("eligibility requires age >= 55") + ", or " +
-                brandCode("a transaction after 3:00pm applies to the next business day") + ".", "m"));
+        content.add(bodyTextHtml(
+                "Rules are where ActivityMaster stores the business meaning behind statements like: "
+                        + brandCode("initial investment amount must be at least R5,000")
+                        + ", " + brandCode("grace period is 15 days")
+                        + ", " + brandCode("eligibility requires age >= 55")
+                        + ", or " + brandCode("a transaction after 3:00pm applies to the next business day")
+                        + ".",
+                "m"));
 
-        content.add(bodyTextHtml("Rules are intentionally " + brandCode("reusable") + ". A single rule such as " +
-                brandCode("Length of Service >= 10 years") + " can be used as a prerequisite for vacation allowance, " +
-                "retirement benefits, promotion eligibility, or loan eligibility.", "m"));
+        content.add(bodyTextHtml(
+                "Rules are intentionally " + brandCode("reusable") + ". A single rule such as "
+                        + brandCode("Length of Service >= 10 years")
+                        + " can be used as a prerequisite for vacation allowance, "
+                        + "retirement benefits, promotion eligibility, or loan eligibility.",
+                "m"));
 
-        content.add(bodyTextHtml("The goal is to preserve the semantic richness of FSDM while using the ActivityMaster pattern: " +
-                brandCode("Rules") + " + " + brandCode("ClassificationID") + " + " + brandCode("Value") + " + " +
-                brandCode("SCD columns") + " + " + brandCode("SecurityToken") + ".", "m"));
+        content.add(bodyTextHtml(
+                "The goal is to preserve the semantic richness of FSDM while using the ActivityMaster pattern: "
+                        + brandCode("Rules")
+                        + " + " + brandCode("ClassificationID") + " + " + brandCode("Value") + " + "
+                        + brandCode("SCD columns")
+                        + " + " + brandCode("SecurityToken") + ".",
+                "m"));
 
-        return buildSection("OVERVIEW", "What Are Rules?",
+        return buildSection(
+                "OVERVIEW",
+                "What Are Rules?",
                 "Business logic and decision criteria that govern behaviour across all domains.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildMentalModel()
-    {
+    private WaStack<?> buildMentalModel() {
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
 
@@ -132,13 +141,15 @@ public class RulesPage extends WebsitePage<RulesPage> implements INgComponent<Ru
                       Event
                 """));
 
-        return buildSection("MENTAL MODEL", "How Rules Connect",
+        return buildSection(
+                "MENTAL MODEL",
+                "How Rules Connect",
                 "Rules are composable, reusable, and apply across every domain in ActivityMaster.",
-                true, content);
+                true,
+                content);
     }
 
-    private WaStack<?> buildStructureTypes()
-    {
+    private WaStack<?> buildStructureTypes() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
@@ -146,33 +157,39 @@ public class RulesPage extends WebsitePage<RulesPage> implements INgComponent<Ru
         grid.setMinColumnSize("16rem");
         grid.setGap(PageSize.Medium);
 
-        grid.add(featureCardHtml("Single Rule",
-                "A reusable atomic rule containing an " + brandCode("argument") + ", " +
-                        brandCode("operator") + ", " + brandCode("value") + ", and optionally a unit of measure.",
+        grid.add(featureCardHtml(
+                "Single Rule",
+                "A reusable atomic rule containing an " + brandCode("argument") + ", " + brandCode("operator") + ", "
+                        + brandCode("value") + ", and optionally a unit of measure.",
                 "Example: Interest Rate = 7%"));
 
-        grid.add(featureCardHtml("Statement Rule",
+        grid.add(featureCardHtml(
+                "Statement Rule",
                 "A rule built by combining two or more rules with logical " + brandCode("AND") + ".",
                 "Example: Interest Rate = 7% AND Balance = R10,000"));
 
-        grid.add(featureCardHtml("Range Rule",
-                "A rule that defines a boundary or valid set of values using " + brandCode("minimum") +
-                        ", " + brandCode("maximum") + ", " + brandCode("increment") + ", and optional preferred value.",
+        grid.add(featureCardHtml(
+                "Range Rule",
+                "A rule that defines a boundary or valid set of values using " + brandCode("minimum") + ", "
+                        + brandCode("maximum") + ", " + brandCode("increment") + ", and optional preferred value.",
                 "Example: Face Value >= R100,000 AND <= R200,000"));
 
-        grid.add(featureCardHtml("Matrix Rule",
+        grid.add(featureCardHtml(
+                "Matrix Rule",
                 "A rule built from alternative statements, usually using logical " + brandCode("OR") + ".",
                 "Example: Rate = 7% AND Balance < R100K OR Rate = 10% AND Balance >= R100K"));
 
         content.add(grid);
 
-        return buildSection("STRUCTURE", "Rule Structure Types",
+        return buildSection(
+                "STRUCTURE",
+                "Rule Structure Types",
                 "Rules come in four structural forms, from simple atomic values to complex matrices.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildPurposes()
-    {
+    private WaStack<?> buildPurposes() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
@@ -180,24 +197,48 @@ public class RulesPage extends WebsitePage<RulesPage> implements INgComponent<Ru
         grid.setMinColumnSize("16rem");
         grid.setGap(PageSize.Medium);
 
-        grid.add(featureCard("Cost Determination", "Determines cost, cost rate, or variables by which costs are derived.", "Labour costs: R10/hour"));
-        grid.add(featureCard("Eligibility Determination", "Determines how qualification for something is achieved.", "Age >= 55 for senior account"));
-        grid.add(featureCard("Handling Determination", "Expresses how an activity must be carried out.", "SWIFT confirmation required"));
-        grid.add(featureCard("Limitation Determination", "Specifies allowable limits, exceptions, and tolerance ranges.", "Drawing limit: R5,000"));
-        grid.add(featureCard("Payment Determination", "Describes a remittable transaction to be made.", "Dividend: R30.00 per share"));
-        grid.add(featureCard("Permission Determination", "Grants discretionary privilege or authorisation.", "Authority to hire/fire"));
-        grid.add(featureCard("Price Determination", "States a price, rate, fee, tax, or exchange rate.", "Interest: 10% per annum"));
-        grid.add(featureCard("Rating Determination", "Defines derivation of a score, rating, or scalar estimate.", "+5 points for 3yr employment"));
+        grid.add(featureCard(
+                "Cost Determination",
+                "Determines cost, cost rate, or variables by which costs are derived.",
+                "Labour costs: R10/hour"));
+        grid.add(featureCard(
+                "Eligibility Determination",
+                "Determines how qualification for something is achieved.",
+                "Age >= 55 for senior account"));
+        grid.add(featureCard(
+                "Handling Determination",
+                "Expresses how an activity must be carried out.",
+                "SWIFT confirmation required"));
+        grid.add(featureCard(
+                "Limitation Determination",
+                "Specifies allowable limits, exceptions, and tolerance ranges.",
+                "Drawing limit: R5,000"));
+        grid.add(featureCard(
+                "Payment Determination",
+                "Describes a remittable transaction to be made.",
+                "Dividend: R30.00 per share"));
+        grid.add(featureCard(
+                "Permission Determination",
+                "Grants discretionary privilege or authorisation.",
+                "Authority to hire/fire"));
+        grid.add(featureCard(
+                "Price Determination", "States a price, rate, fee, tax, or exchange rate.", "Interest: 10% per annum"));
+        grid.add(featureCard(
+                "Rating Determination",
+                "Defines derivation of a score, rating, or scalar estimate.",
+                "+5 points for 3yr employment"));
 
         content.add(grid);
 
-        return buildSection("PURPOSES", "Rule Purposes",
+        return buildSection(
+                "PURPOSES",
+                "Rule Purposes",
                 "Each rule has a purpose that describes what kind of business requirement it represents.",
-                true, content);
+                true,
+                content);
     }
 
-    private WaStack<?> buildLifecycle()
-    {
+    private WaStack<?> buildLifecycle() {
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
 
@@ -221,18 +262,22 @@ public class RulesPage extends WebsitePage<RulesPage> implements INgComponent<Ru
 
         content.add(grid);
 
-        return buildSection("LIFECYCLE", "Rule Lifecycle",
+        return buildSection(
+                "LIFECYCLE",
+                "Rule Lifecycle",
                 "Rules progress through states from proposal to active enforcement to termination.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildRuleToRuleRelationships()
-    {
+    private WaStack<?> buildRuleToRuleRelationships() {
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
 
-        content.add(bodyTextHtml("Rules can be composed from other rules using " + brandCode("RulesXRules") +
-                ". This enables complex business logic to be built from simple, reusable atomic rules.", "m"));
+        content.add(bodyTextHtml(
+                "Rules can be composed from other rules using " + brandCode("RulesXRules")
+                        + ". This enables complex business logic to be built from simple, reusable atomic rules.",
+                "m"));
 
         content.add(mermaidDiagramWithTitle("Rule Composition", """
                 graph TD
@@ -249,27 +294,37 @@ public class RulesPage extends WebsitePage<RulesPage> implements INgComponent<Ru
         grid.setMinColumnSize("16rem");
         grid.setGap(PageSize.Medium);
 
-        grid.add(featureCard("Has Precondition", "One rule is a prerequisite for another.", "Balance >= R1,000 required for free checks"));
-        grid.add(featureCard("Is Comprised Of", "A structured rule contains another rule.", "Range is comprised of min + max"));
+        grid.add(featureCard(
+                "Has Precondition",
+                "One rule is a prerequisite for another.",
+                "Balance >= R1,000 required for free checks"));
+        grid.add(featureCard(
+                "Is Comprised Of", "A structured rule contains another rule.", "Range is comprised of min + max"));
         grid.add(featureCard("Is Derived From", "One rule is based on another.", "Rate 9% derived from prime 7%"));
         grid.add(featureCard("Replaces", "One rule replaces another over time.", "Rate 7% replaces rate 8%"));
-        grid.add(featureCard("Results In", "One rule determines the outcome of another.", "> 10 checks results in R15 fee"));
-        grid.add(featureCard("Is Alternative To", "One rule may be substituted for another.", "R100 fee OR 1% of loan"));
+        grid.add(featureCard(
+                "Results In", "One rule determines the outcome of another.", "> 10 checks results in R15 fee"));
+        grid.add(
+                featureCard("Is Alternative To", "One rule may be substituted for another.", "R100 fee OR 1% of loan"));
 
         content.add(grid);
 
-        return buildSection("COMPOSITION", "Rule-to-Rule Relationships",
+        return buildSection(
+                "COMPOSITION",
+                "Rule-to-Rule Relationships",
                 "Complex rules are composed from simpler, reusable rules via RulesXRules.",
-                true, content);
+                true,
+                content);
     }
 
-    private WaStack<?> buildCrossDomain()
-    {
+    private WaStack<?> buildCrossDomain() {
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
 
-        content.add(bodyTextHtml("Rules can apply across the entire model. Use the domain relationship table that matches " +
-                "the business object being governed. The same rule can be reused across multiple domains.", "m"));
+        content.add(bodyTextHtml(
+                "Rules can apply across the entire model. Use the domain relationship table that matches "
+                        + "the business object being governed. The same rule can be reused across multiple domains.",
+                "m"));
 
         content.add(mermaidDiagramWithTitle("Cross-Domain Rule Application", """
                 graph LR
@@ -289,21 +344,38 @@ public class RulesPage extends WebsitePage<RulesPage> implements INgComponent<Ru
         grid.setMinColumnSize("16rem");
         grid.setGap(PageSize.Medium);
 
-        grid.add(featureCard("Arrangement Rules", "Governs terms, conditions, obligations, and limits on agreements.", "Loan interest rate, grace period"));
-        grid.add(featureCard("Product Rules", "Defines eligibility, pricing, features, and restrictions for products.", "Age >= 55, availability region"));
-        grid.add(featureCard("Party Rules", "Applies authority, permissions, and eligibility to people and organisations.", "Authority to approve, tenure requirement"));
-        grid.add(featureCard("Resource Rules", "Controls how assets and documents are managed or accessed.", "Collateral value minimum"));
-        grid.add(featureCard("Event Rules", "Governs or is maintained by business activities and occurrences.", "Transaction limit, processing cutoff"));
+        grid.add(featureCard(
+                "Arrangement Rules",
+                "Governs terms, conditions, obligations, and limits on agreements.",
+                "Loan interest rate, grace period"));
+        grid.add(featureCard(
+                "Product Rules",
+                "Defines eligibility, pricing, features, and restrictions for products.",
+                "Age >= 55, availability region"));
+        grid.add(featureCard(
+                "Party Rules",
+                "Applies authority, permissions, and eligibility to people and organisations.",
+                "Authority to approve, tenure requirement"));
+        grid.add(featureCard(
+                "Resource Rules",
+                "Controls how assets and documents are managed or accessed.",
+                "Collateral value minimum"));
+        grid.add(featureCard(
+                "Event Rules",
+                "Governs or is maintained by business activities and occurrences.",
+                "Transaction limit, processing cutoff"));
 
         content.add(grid);
 
-        return buildSection("CROSS-DOMAIN", "Rules Apply Everywhere",
+        return buildSection(
+                "CROSS-DOMAIN",
+                "Rules Apply Everywhere",
                 "A single rule can govern arrangements, products, parties, resources, and events.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildEntityCatalogue()
-    {
+    private WaStack<?> buildEntityCatalogue() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
@@ -311,26 +383,46 @@ public class RulesPage extends WebsitePage<RulesPage> implements INgComponent<Ru
         grid.setMinColumnSize("16rem");
         grid.setGap(PageSize.Medium);
 
-        grid.add(featureCard("Rules", "Stores the reusable rule set, statement, or business requirement.", "RulesID, RuleSetName, RuleSetDescription"));
-        grid.add(featureCard("RulesType", "Classifies the structural or implementation type of the rule.", "Single, Statement, Range, Matrix"));
-        grid.add(featureCard("RulesXRulesType", "Links a rule to its structural rule type.", "Type classification bridge"));
-        grid.add(featureCard("RulesXClassification", "Applies semantic buckets: lifecycle, purpose, argument, reference type.", "Universal vocabulary layer"));
-        grid.add(featureCard("RulesXRules", "Links one rule to another for composition and dependency.", "Precondition, Comprised Of, Replaces"));
+        grid.add(featureCard(
+                "Rules",
+                "Stores the reusable rule set, statement, or business requirement.",
+                "RulesID, RuleSetName, RuleSetDescription"));
+        grid.add(featureCard(
+                "RulesType",
+                "Classifies the structural or implementation type of the rule.",
+                "Single, Statement, Range, Matrix"));
+        grid.add(featureCard(
+                "RulesXRulesType", "Links a rule to its structural rule type.", "Type classification bridge"));
+        grid.add(featureCard(
+                "RulesXClassification",
+                "Applies semantic buckets: lifecycle, purpose, argument, reference type.",
+                "Universal vocabulary layer"));
+        grid.add(featureCard(
+                "RulesXRules",
+                "Links one rule to another for composition and dependency.",
+                "Precondition, Comprised Of, Replaces"));
         grid.add(featureCard("RulesXArrangement", "Applies rules to arrangements.", "Terms, conditions, obligations"));
         grid.add(featureCard("RulesXProduct", "Applies rules to products.", "Eligibility, pricing, features"));
-        grid.add(featureCard("RulesXInvolvedParty", "Applies rules to parties.", "Authority, permissions, restrictions"));
-        grid.add(featureCard("RulesXResourceItem", "Applies rules to documents and assets.", "Collateral rules, access rules"));
-        grid.add(featureCard("RulesHierarchyView", "Supports hierarchical browsing of rules and groupings.", "Read-only hierarchy view"));
+        grid.add(featureCard(
+                "RulesXInvolvedParty", "Applies rules to parties.", "Authority, permissions, restrictions"));
+        grid.add(featureCard(
+                "RulesXResourceItem", "Applies rules to documents and assets.", "Collateral rules, access rules"));
+        grid.add(featureCard(
+                "RulesHierarchyView",
+                "Supports hierarchical browsing of rules and groupings.",
+                "Read-only hierarchy view"));
 
         content.add(grid);
 
-        return buildSection("ENTITIES", "Entity Catalogue",
+        return buildSection(
+                "ENTITIES",
+                "Entity Catalogue",
                 "The complete set of entities that make up the Rules domain.",
-                true, content);
+                true,
+                content);
     }
 
-    private WaStack<?> buildCodeExamples()
-    {
+    private WaStack<?> buildCodeExamples() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
@@ -339,15 +431,15 @@ public class RulesPage extends WebsitePage<RulesPage> implements INgComponent<Ru
                 Rules ageRule = new Rules_();
                 ageRule.setRuleSetName("Senior Citizen Eligibility");
                 ageRule.setRuleSetDescription("Customer must be beyond the age of 55");
-                
+
                 // Classify it with purpose and structure type
                 RulesXClassification purpose = new RulesXClassification_();
                 purpose.setClassification(findClassification("RulePurposes"));
                 purpose.setValue("Eligibility Determination");
-                
+
                 RulesXRulesType structureType = new RulesXRulesType_();
                 structureType.setRulesType(findRulesType("Single Rule"));
-                
+
                 // Apply it to a product
                 RulesXProduct productRule = new RulesXProduct_();
                 productRule.setRules(ageRule);
@@ -360,11 +452,11 @@ public class RulesPage extends WebsitePage<RulesPage> implements INgComponent<Ru
                 Rules maxRule = createSingleRule("Face Value Maximum", "Face Value <= R200,000");
                 Rules incrRule = createSingleRule("Face Value Increment", "Increment = R1,000");
                 Rules prefRule = createSingleRule("Preferred Face Value", "Preferred = R150,000");
-                
+
                 // Create the composite range rule
                 Rules rangeRule = new Rules_();
                 rangeRule.setRuleSetName("Jumbo Mortgage Face Value Range");
-                
+
                 // Link them via RulesXRules
                 linkRule(rangeRule, minRule, "Is Comprised Of");
                 linkRule(rangeRule, maxRule, "Is Comprised Of");
@@ -379,18 +471,22 @@ public class RulesPage extends WebsitePage<RulesPage> implements INgComponent<Ru
                 gracePeriod.setClassification(findClassification("ArrangementRuleRoles"));
                 gracePeriod.setValue("Payment Term");"""));
 
-        return buildSection("EXAMPLES", "Code Examples",
+        return buildSection(
+                "EXAMPLES",
+                "Code Examples",
                 "Practical examples of creating and applying rules in ActivityMaster.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildCallToAction()
-    {
+    private WaStack<?> buildCallToAction() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(bodyText("Rules are the brain of ActivityMaster — the reusable logic that governs behaviour " +
-                "across all domains. Explore how rules integrate with the other six FSDM concepts.", "l"));
+        content.add(bodyText(
+                "Rules are the brain of ActivityMaster — the reusable logic that governs behaviour "
+                        + "across all domains. Explore how rules integrate with the other six FSDM concepts.",
+                "l"));
 
         var ctas = new WaCluster<>();
         ctas.setGap(PageSize.Small);
@@ -400,9 +496,11 @@ public class RulesPage extends WebsitePage<RulesPage> implements INgComponent<Ru
         ctas.add(buildCta("Classifications", "/classifications", Variant.Brand, Appearance.Outlined));
         content.add(ctas);
 
-        return buildSection(null, "Explore Related Concepts",
+        return buildSection(
+                null,
+                "Explore Related Concepts",
                 "Seven domains. One canonical model. Infinite possibilities.",
-                true, content);
+                true,
+                content);
     }
 }
-

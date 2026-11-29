@@ -18,16 +18,21 @@ import com.jwebmp.webawesome.components.WebAwesomePageConfigurator;
 @NgStyleSheet(value = "public/features.css", name = "ActivityMasterFeatures", sortOrder = 203)
 @NgStyleSheet(value = "public/code.css", name = "ActivityMasterCode", sortOrder = 204)
 @NgComponentReference(MarkdownClipboardButton.class)
-@NgBootImportProvider(value = "provideMarkdown({ mermaidOptions: { provide: MERMAID_OPTIONS, useValue: { startOnLoad: false } }, clipboardOptions: { provide: CLIPBOARD_OPTIONS, useValue: { buttonComponent: MarkdownClipboardButton } } })", overrides = true)
+@NgBootImportProvider(
+        value =
+                "provideMarkdown({ mermaidOptions: { provide: MERMAID_OPTIONS, useValue: { startOnLoad: false } }, clipboardOptions: { provide: CLIPBOARD_OPTIONS, useValue: { buttonComponent: MarkdownClipboardButton } } })",
+        overrides = true)
 @NgBootImportReference(value = "provideMarkdown", reference = "ngx-markdown")
 @NgBootImportReference(value = "MERMAID_OPTIONS", reference = "ngx-markdown")
 @NgBootImportReference(value = "CLIPBOARD_OPTIONS", reference = "ngx-markdown")
-@NgBootImportReference(value = "MarkdownClipboardButton", reference = "./com/activitymaster/website/MarkdownClipboardButton/MarkdownClipboardButton")
-public class WebsitePageConfigurator implements IPageConfigurator<WebsitePageConfigurator>, TypescriptIndexPageConfigurator<WebsitePageConfigurator>
-{
+@NgBootImportReference(
+        value = "MarkdownClipboardButton",
+        reference = "./com/activitymaster/website/MarkdownClipboardButton/MarkdownClipboardButton")
+public class WebsitePageConfigurator
+        implements IPageConfigurator<WebsitePageConfigurator>,
+                TypescriptIndexPageConfigurator<WebsitePageConfigurator> {
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
+    public IPage<?> configure(IPage<?> page) {
         page.addCssReference(new CSSReference("ActivityMasterBase", 1.0, "/base.css"));
         page.addCssReference(new CSSReference("ActivityMasterLayout", 1.0, "/layout.css"));
         page.addCssReference(new CSSReference("ActivityMasterComponents", 1.0, "/components.css"));
@@ -44,15 +49,12 @@ public class WebsitePageConfigurator implements IPageConfigurator<WebsitePageCon
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return true;
     }
 
     @Override
-    public Integer sortOrder()
-    {
+    public Integer sortOrder() {
         return -8000;
     }
 }
-

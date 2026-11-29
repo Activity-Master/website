@@ -12,15 +12,12 @@ import com.jwebmp.webawesome.components.button.Appearance;
 
 @NgComponent("am-arrangement")
 @NgRoutable(path = "arrangement")
-public class ArrangementPage extends WebsitePage<ArrangementPage> implements INgComponent<ArrangementPage>
-{
-    public ArrangementPage()
-    {
+public class ArrangementPage extends WebsitePage<ArrangementPage> implements INgComponent<ArrangementPage> {
+    public ArrangementPage() {
         buildPage();
     }
 
-    private void buildPage()
-    {
+    private void buildPage() {
         var layout = new WaStack<>();
         layout.setGap(PageSize.ExtraLarge);
         getMain().add(layout);
@@ -37,18 +34,20 @@ public class ArrangementPage extends WebsitePage<ArrangementPage> implements INg
         layout.add(buildCallToAction());
     }
 
-    private WaStack<?> buildHero()
-    {
+    private WaStack<?> buildHero() {
         var hero = new WaStack<>();
         hero.setGap(PageSize.Large);
         hero.addClass("hero-banner");
 
         hero.add(captionText("FSDM DOMAIN"));
         hero.add(headingText("h1", "xl", "Arrangement"));
-        hero.add(bodyTextHtml("The formal memory of an " + brandCode("agreement") +
-                " &#8212; proposed, offered, accepted, active, suspended, completed, cancelled, or terminated &#8212; " +
-                "between " + brandCode("Involved Parties") + ", with the rules, obligations, products, classifications, " +
-                "and statuses that make the agreement meaningful.", "l"));
+        hero.add(bodyTextHtml(
+                "The formal memory of an " + brandCode("agreement")
+                        + " &#8212; proposed, offered, accepted, active, suspended, completed, cancelled, or terminated &#8212; "
+                        + "between "
+                        + brandCode("Involved Parties") + ", with the rules, obligations, products, classifications, "
+                        + "and statuses that make the agreement meaningful.",
+                "l"));
 
         var tags = new WaCluster<>();
         tags.setGap(PageSize.Small);
@@ -62,30 +61,35 @@ public class ArrangementPage extends WebsitePage<ArrangementPage> implements INg
         return hero;
     }
 
-    private WaStack<?> buildOverview()
-    {
+    private WaStack<?> buildOverview() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(bodyTextHtml("An Arrangement sits at the intersection between " + brandCode("Involved Party") +
-                ", " + brandCode("Product") + ", " + brandCode("Resource Item") + ", " + brandCode("Rules") +
-                ", " + brandCode("Classification") + ", and " + brandCode("Event") + ". It is where the model says: " +
-                "&#8220;Something has been agreed, or may be agreed, and we need to know who, what, why, under what rules, " +
-                "and in what state.&#8221;", "m"));
+        content.add(bodyTextHtml(
+                "An Arrangement sits at the intersection between " + brandCode("Involved Party") + ", "
+                        + brandCode("Product") + ", " + brandCode("Resource Item") + ", " + brandCode("Rules") + ", "
+                        + brandCode("Classification") + ", and " + brandCode("Event") + ". It is where the model says: "
+                        + "&#8220;Something has been agreed, or may be agreed, and we need to know who, what, why, under what rules, "
+                        + "and in what state.&#8221;",
+                "m"));
 
-        content.add(bodyTextHtml("Arrangements can represent: " +
-                brandCode("loan agreements") + ", " + brandCode("employment contracts") + ", " +
-                brandCode("service agreements") + ", " + brandCode("guarantees") + ", " +
-                brandCode("leases") + ", " + brandCode("licensing agreements") + ", " +
-                brandCode("collateral arrangements") + ", and " + brandCode("confidentiality agreements") + ".", "m"));
+        content.add(bodyTextHtml(
+                "Arrangements can represent: " + brandCode("loan agreements")
+                        + ", " + brandCode("employment contracts") + ", " + brandCode("service agreements")
+                        + ", " + brandCode("guarantees") + ", " + brandCode("leases")
+                        + ", " + brandCode("licensing agreements") + ", " + brandCode("collateral arrangements")
+                        + ", and " + brandCode("confidentiality agreements") + ".",
+                "m"));
 
-        return buildSection("OVERVIEW", "What Are Arrangements?",
+        return buildSection(
+                "OVERVIEW",
+                "What Are Arrangements?",
                 "The agreement hub &#8212; connecting parties, products, rules, and classifications into one canonical view.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildMentalModel()
-    {
+    private WaStack<?> buildMentalModel() {
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
 
@@ -118,19 +122,23 @@ public class ArrangementPage extends WebsitePage<ArrangementPage> implements INg
                       ArrangementSecurityToken
                 """));
 
-        return buildSection("MENTAL MODEL", "Arrangement Domain Map",
+        return buildSection(
+                "MENTAL MODEL",
+                "Arrangement Domain Map",
                 "An Arrangement is the hub around which the agreement is described.",
-                true, content);
+                true,
+                content);
     }
 
-    private WaStack<?> buildLifecycle()
-    {
+    private WaStack<?> buildLifecycle() {
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
 
-        content.add(bodyTextHtml("Arrangement lifecycle is tracked through " + brandCode("Classifications") +
-                " attached via " + brandCode("ArrangementXClassification") + ". The SCD pattern preserves " +
-                "historical lifecycle movement.", "m"));
+        content.add(bodyTextHtml(
+                "Arrangement lifecycle is tracked through " + brandCode("Classifications") + " attached via "
+                        + brandCode("ArrangementXClassification") + ". The SCD pattern preserves "
+                        + "historical lifecycle movement.",
+                "m"));
 
         content.add(mermaidDiagram("""
                 stateDiagram-v2
@@ -168,13 +176,15 @@ public class ArrangementPage extends WebsitePage<ArrangementPage> implements INg
 
         content.add(grid);
 
-        return buildSection("LIFECYCLE", "The Arrangement Journey",
+        return buildSection(
+                "LIFECYCLE",
+                "The Arrangement Journey",
                 "From potential to completion &#8212; every state change is tracked with full history.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildArrangementTypes()
-    {
+    private WaStack<?> buildArrangementTypes() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
@@ -182,7 +192,8 @@ public class ArrangementPage extends WebsitePage<ArrangementPage> implements INg
         grid.setMinColumnSize("16rem");
         grid.setGap(PageSize.Medium);
 
-        grid.add(featureCard("Employment Arrangement", "Defines employment between a party and an organisation.", null));
+        grid.add(
+                featureCard("Employment Arrangement", "Defines employment between a party and an organisation.", null));
         grid.add(featureCard("Service Arrangement", "Services provided by one party to another.", null));
         grid.add(featureCard("Authority Arrangement", "Power to act for another (e.g. Power of Attorney).", null));
         grid.add(featureCard("Guarantee Arrangement", "Financial responsibility accepted by a third party.", null));
@@ -195,13 +206,15 @@ public class ArrangementPage extends WebsitePage<ArrangementPage> implements INg
 
         content.add(grid);
 
-        return buildSection("TYPES", "Arrangement Types",
+        return buildSection(
+                "TYPES",
+                "Arrangement Types",
                 "Arrangements come in many forms &#8212; from employment to collateral to confidentiality.",
-                true, content);
+                true,
+                content);
     }
 
-    private WaStack<?> buildEntityCatalogue()
-    {
+    private WaStack<?> buildEntityCatalogue() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
@@ -209,32 +222,46 @@ public class ArrangementPage extends WebsitePage<ArrangementPage> implements INg
         grid.setMinColumnSize("16rem");
         grid.setGap(PageSize.Medium);
 
-        grid.add(featureCard("Arrangement", "Core agreement entity. All relationships radiate from here.", "ArrangementID (UUID)"));
-        grid.add(featureCard("ArrangementType", "Named and described agreement type.", "ArrangementTypeName, Description"));
-        grid.add(featureCard("ArrangementXClassification", "Classification bridge for purpose, reason, lifecycle, financial status.", "Universal vocabulary"));
-        grid.add(featureCard("ArrangementXInvolvedParty", "Party participation with role classification.", "Same party, multiple roles"));
+        grid.add(featureCard(
+                "Arrangement", "Core agreement entity. All relationships radiate from here.", "ArrangementID (UUID)"));
+        grid.add(featureCard(
+                "ArrangementType", "Named and described agreement type.", "ArrangementTypeName, Description"));
+        grid.add(featureCard(
+                "ArrangementXClassification",
+                "Classification bridge for purpose, reason, lifecycle, financial status.",
+                "Universal vocabulary"));
+        grid.add(featureCard(
+                "ArrangementXInvolvedParty",
+                "Party participation with role classification.",
+                "Same party, multiple roles"));
         grid.add(featureCard("ArrangementXProduct", "Product relationships.", "Links to offered products"));
-        grid.add(featureCard("ArrangementXResourceItem", "Resource item relationships (sale, lease, collateral).", "Asset linkage"));
+        grid.add(featureCard(
+                "ArrangementXResourceItem", "Resource item relationships (sale, lease, collateral).", "Asset linkage"));
         grid.add(featureCard("ArrangementXRules", "Rules that govern the arrangement.", "Terms and conditions"));
-        grid.add(featureCard("ArrangementXArrangement", "Parent-child hierarchy for spawned arrangements.", "Master → work orders"));
+        grid.add(featureCard(
+                "ArrangementXArrangement", "Parent-child hierarchy for spawned arrangements.", "Master → work orders"));
         grid.add(featureCard("ArrangementSecurityToken", "Row-level access control.", "Per-entity security"));
 
         content.add(grid);
 
-        return buildSection("ENTITIES", "Entity Catalogue",
+        return buildSection(
+                "ENTITIES",
+                "Entity Catalogue",
                 "The complete set of entities that make up the Arrangement domain.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildClassificationPattern()
-    {
+    private WaStack<?> buildClassificationPattern() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(bodyTextHtml("The " + brandCode("ArrangementXClassification") +
-                " table carries what the original FSDM modelled as separate Purpose, Reason, Customization, " +
-                "Lifecycle Status, and Financial Status entities. The " + brandCode("Classification value") +
-                " determines the meaning.", "m"));
+        content.add(bodyTextHtml(
+                "The " + brandCode("ArrangementXClassification")
+                        + " table carries what the original FSDM modelled as separate Purpose, Reason, Customization, "
+                        + "Lifecycle Status, and Financial Status entities. The "
+                        + brandCode("Classification value") + " determines the meaning.",
+                "m"));
 
         var grid = new WaGrid<>();
         grid.setMinColumnSize("16rem");
@@ -248,20 +275,24 @@ public class ArrangementPage extends WebsitePage<ArrangementPage> implements INg
 
         content.add(grid);
 
-        return buildSection("CLASSIFICATIONS", "Classification Semantics",
+        return buildSection(
+                "CLASSIFICATIONS",
+                "Classification Semantics",
                 "One table carries purpose, reason, lifecycle, and financial status &#8212; all through Classification.",
-                true, content);
+                true,
+                content);
     }
 
-    private WaStack<?> buildHierarchy()
-    {
+    private WaStack<?> buildHierarchy() {
         var content = new WaStack<>();
         content.setGap(PageSize.Large);
 
-        content.add(bodyTextHtml("The " + brandCode("ArrangementXArrangement") +
-                " table defines parent-child relationships. This models scenarios where one agreement " +
-                "spawns sub-agreements: master agreements spawning work orders, framework loans spawning drawdowns, " +
-                "franchises spawning location-specific arrangements.", "m"));
+        content.add(bodyTextHtml(
+                "The " + brandCode("ArrangementXArrangement")
+                        + " table defines parent-child relationships. This models scenarios where one agreement "
+                        + "spawns sub-agreements: master agreements spawning work orders, framework loans spawning drawdowns, "
+                        + "franchises spawning location-specific arrangements.",
+                "m"));
 
         content.add(mermaidDiagram("""
                 flowchart TD
@@ -274,31 +305,33 @@ public class ArrangementPage extends WebsitePage<ArrangementPage> implements INg
                     Parent -->|ArrangementXArrangement| Child3
                 """));
 
-        return buildSection("HIERARCHY", "Arrangements That Spawn Arrangements",
+        return buildSection(
+                "HIERARCHY",
+                "Arrangements That Spawn Arrangements",
                 "Parent-child hierarchy models real-world agreement structures.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildCodeExamples()
-    {
+    private WaStack<?> buildCodeExamples() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
         content.add(codeBlockWithTitle("Creating a service arrangement", """
                 // Create the arrangement
                 Arrangement arrangement = new Arrangement_();
-                
+
                 // Assign type
                 ArrangementXArrangementType typeLink = new ArrangementXArrangementType_();
                 typeLink.setArrangement(arrangement);
                 typeLink.setArrangementType(findType("Service Arrangement"));
-                
+
                 // Set lifecycle to Effective
                 ArrangementXClassification lifecycle = new ArrangementXClassification_();
                 lifecycle.setArrangement(arrangement);
                 lifecycle.setClassification(findClassification("ArrangementLifeCycleStatuses"));
                 lifecycle.setValue("Effective Arrangement");
-                
+
                 // Add a party with role
                 ArrangementXInvolvedParty partyLink = new ArrangementXInvolvedParty_();
                 partyLink.setArrangement(arrangement);
@@ -306,17 +339,20 @@ public class ArrangementPage extends WebsitePage<ArrangementPage> implements INg
                 partyLink.setClassification(findClassification("ArrangementRoles"));
                 partyLink.setValue("Is Managed By");"""));
 
-        return buildSection("EXAMPLES", "Code Examples",
+        return buildSection(
+                "EXAMPLES",
+                "Code Examples",
                 "Practical examples of creating and managing arrangements.",
-                false, content);
+                false,
+                content);
     }
 
-    private WaStack<?> buildCallToAction()
-    {
+    private WaStack<?> buildCallToAction() {
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
 
-        content.add(bodyText("Arrangements connect parties to products under rules. Explore the related concepts.", "l"));
+        content.add(
+                bodyText("Arrangements connect parties to products under rules. Explore the related concepts.", "l"));
 
         var ctas = new WaCluster<>();
         ctas.setGap(PageSize.Small);
@@ -326,8 +362,11 @@ public class ArrangementPage extends WebsitePage<ArrangementPage> implements INg
         ctas.add(buildCta("Event", "/event", Variant.Neutral, Appearance.Outlined));
         content.add(ctas);
 
-        return buildSection(null, "Explore Related Concepts",
+        return buildSection(
+                null,
+                "Explore Related Concepts",
                 "Seven domains. One canonical model. Infinite possibilities.",
-                true, content);
+                true,
+                content);
     }
 }
