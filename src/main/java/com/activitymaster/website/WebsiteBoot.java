@@ -137,7 +137,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         cluster.add(activityBtn);
         cluster.add(createStatusTooltip("product-activity-master", "activity-master-website"));
 
-        // GuicedEE
+        // Guiced
         WaButton<?> guicedeeBtn = new WaButton<>();
         guicedeeBtn.addStyle("position", "relative");
         guicedeeBtn.setAppearance(Appearance.Plain);
@@ -152,7 +152,7 @@ public class WebsiteBoot extends DivSimple<WebsiteBoot> implements INgComponent<
         guicedeeLogo.addClass("fa-guicedee-logo");
         guicedeeLogo.addClass("logo-icon");
         guicedeeLogo.addClass("logo-guicedee");
-        guicedeeLogo.addAttribute("label", "GuicedEE");
+        guicedeeLogo.addAttribute("label", "Guiced");
         guicedeeBtn.add(guicedeeLogo);
         guicedeeBtn.setRenderTextBeforeChildren(false);
         guicedeeBtn.add(createStatusBadge("guicedee-website"));

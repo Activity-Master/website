@@ -73,7 +73,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         tags.add(buildTag("Reactive", Variant.Neutral));
         tags.add(buildTag("Row-Level Security", Variant.Warning));
         tags.add(buildTag("Temporal SCD", Variant.Neutral));
-        tags.add(buildTag("GuicedEE", Variant.Brand));
+        tags.add(buildTag("Guiced", Variant.Brand));
         hero.add(tags);
 
         var ctas = new WaCluster<>();
