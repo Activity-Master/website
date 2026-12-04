@@ -30,7 +30,39 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         layout.add(buildDomainOverview());
         layout.add(buildMindMap());
         layout.add(buildRelationshipSection());
+        layout.add(buildNativeVerification());
         layout.add(buildCallToAction());
+    }
+
+    private WaStack<?> buildNativeVerification() {
+        var content = new WaStack<>();
+        content.setGap(PageSize.Medium);
+        content.add(bodyTextHtml(
+                "Activity Master 3.0.0-SNAPSHOT was verified with Guiced 2.7.0-SNAPSHOT on Linux x86-64. "
+                        + "The <code>native-linux-x86_64</code> classifier contains the Activity Master executable and its companion libraries. "
+                        + "Build from the pinned DevelopmentSuite checkout with Maven 4, GraalVM CE JDK 25.0.5.1 and a C compiler. "
+                        + "Extract the classifier into a fresh directory and keep the libraries next to the executable.", "m"));
+        content.add(codeBlockWithTitle("Build and run the native deployment fixture", """
+                mvn -f ActivityMaster/native-image/pom.xml -Pnative clean package
+                # In a fresh directory, with NATIVE_JAR set to the classifier path
+                unzip "$NATIVE_JAR" 'bin/*'
+                chmod +x bin/activitymaster
+                ./bin/activitymaster --publishing
+                """, "bash"));
+        content.add(bodyTextHtml(
+                "For the database run, set <code>AM_POSTGRES_URL</code>, <code>AM_POSTGRES_USER</code> and "
+                        + "<code>AM_POSTGRES_PASSWORD</code> for an empty disposable PostgreSQL database and run "
+                        + "<code>./bin/activitymaster</code>. The fixture verifies Core and Geography queries and rolls back "
+                        + "their changes. A separate Mailpit fixture checks SMTP delivery. In an application, the Guiced service "
+                        + "still owns request identity, tenant authorization and transaction lifecycle.", "m"));
+        content.add(bodyTextHtml(
+                "<a href=\"https://github.com/Activity-Master/ActivityMasterNative/blob/1572b5fdf9347085a2f48be549b5b5ed7297e817/README.md\">Native fixture and database instructions</a>"
+                        + " · <a href=\"https://github.com/GuicedEE/DevelopmentSuite/blob/d7025e45601470705507d9ff9c6e93ea861c210a/docs/native-image/verification/cross-product.json\">Frozen verification report</a>"
+                        + " · <a href=\"https://github.com/GuicedEE/DevelopmentSuite/blob/19e8c82b88f4b1e1ec654e213c666a918fc95710/docs/native-image/jlink-packaging.md\">Guiced jlink packaging</a>", "m"));
+        var section = buildSection("Deployment", "Verify a native Activity Master deployment",
+                "Run the Linux fixture before packaging your own service.", false, content);
+        section.setID("native-deployment");
+        return section;
     }
 
     // ── Hero ──────────────────────────────────────────
