@@ -14,10 +14,15 @@ public class WebsiteApplication extends NGApplication<WebsiteApplication> {
     public WebsiteApplication() {
         WebAwesomePageConfigurator.setBasePath("/webawesome/");
         addAttribute("data-webawesome", "/webawesome/");
+        addAttribute("class", "wa-palette-bright wa-brand-purple");
         getHead().add(new Link<>()
                 .setTag("link")
                 .addAttribute("rel", "stylesheet")
                 .addAttribute("href", "/webawesome/styles/webawesome.css"));
+        getHead().add(new Link<>()
+                .setTag("link")
+                .addAttribute("rel", "stylesheet")
+                .addAttribute("href", "/webawesome/styles/color/palettes/bright.css"));
         getHead().add(new Script<>("/webawesome-icons.js", "module"));
         getOptions().setTitle("Activity Master - Reactive Canonical Data Manager");
         FontAwesome5ProPageConfigurator.setKitCode("28394571bc");

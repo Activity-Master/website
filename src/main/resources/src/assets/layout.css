@@ -1,3 +1,22 @@
+@layer wa-theme-overrides {
+    /* Activity Master's custom brand values from its previous Web Awesome kit. */
+    :root {
+        --wa-color-brand-05: #21003d;
+        --wa-color-brand-10: #310055;
+        --wa-color-brand-20: #4b0a78;
+        --wa-color-brand-30: #5e268e;
+        --wa-color-brand-40: #723ca4;
+        --wa-color-brand-50: #905ac5;
+        --wa-color-brand-60: #b07be8;
+        --wa-color-brand-70: #c994ff;
+        --wa-color-brand-80: #ddb5ff;
+        --wa-color-brand-90: #f1dbff;
+        --wa-color-brand-95: #faecff;
+        --wa-color-brand: var(--wa-color-brand-50);
+        --wa-color-brand-on: var(--wa-color-brand-10);
+    }
+}
+
 @layer wa-utils {
     :root {
         /* max-width for fixed width app-based pages
@@ -19,7 +38,7 @@
         --brand-jwebmp-green: #10b981;
         --brand-entity-assist-blue: #418fde;
         --brand-activity-master-purple: #7c3aed;
-        --brand-guicedee-pink: var(--wa-color-brand);
+        --brand-guicedee-pink: #ff66c4;
 
         /* Product nav/drawer fill-quiet (light); .wa-dark overrides for dark */
         --nav-products-fill-quiet-jwebmp: color-mix(in oklab, var(--brand-jwebmp-green), white 55%);
