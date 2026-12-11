@@ -42,3 +42,7 @@ Thumbs.db
 .sonar/
 javadoc/
 javadoc.zip
+
+# Licensed browser assets supplied at build time
+/src/main/resources/src/assets/webawesome/
+/src/main/resources/src/assets/webawesome-icons/

@@ -10,7 +10,6 @@ import com.jwebmp.core.base.references.CSSReference;
 import com.jwebmp.core.services.IPage;
 import com.jwebmp.core.services.IPageConfigurator;
 import com.jwebmp.plugins.fontawesome5pro.FontAwesome5ProPageConfigurator;
-import com.jwebmp.webawesome.components.WebAwesomePageConfigurator;
 
 @NgStyleSheet(value = "public/base.css", name = "ActivityMasterBase", sortOrder = 200)
 @NgStyleSheet(value = "public/layout.css", name = "ActivityMasterLayout", sortOrder = 201)

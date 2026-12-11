@@ -16,6 +16,9 @@ module com.activitymaster.website {
     requires org.apache.commons.text;
     requires com.jwebmp.plugins.fontawesome5pro;
 
+    opens com.activitymaster.website to com.google.guice;
+    opens com.activitymaster.website.pages to com.google.guice;
+
     provides IPageConfigurator with
             WebsitePageConfigurator;
     provides TypescriptIndexPageConfigurator with
