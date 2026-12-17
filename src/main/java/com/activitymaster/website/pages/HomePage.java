@@ -38,7 +38,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         var content = new WaStack<>();
         content.setGap(PageSize.Medium);
         content.add(bodyTextHtml(
-                "Activity Master 3.0.0-SNAPSHOT was verified with Guiced 2.7.0-SNAPSHOT on Linux x86-64. "
+                "Activity Master 3.0.0-SNAPSHOT was verified with Guiced 2.7.0 on Linux x86-64. "
                         + "The <code>native-linux-x86_64</code> classifier contains the Activity Master executable and its companion libraries. "
                         + "Build from the pinned DevelopmentSuite checkout with Maven 4, GraalVM CE JDK 25.0.5.1 and a C compiler. "
                         + "Extract the classifier into a fresh directory and keep the libraries next to the executable.", "m"));
@@ -347,7 +347,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
                 "Solved by Mutiny-based EntityAssist operations."));
 
         complexityGrid.add(featureCardHtml(
-                "Guiced 2.7.0-SNAPSHOT browser clients",
+                "Guiced 2.7.0 browser clients",
                 "A browser client can send a typed request to an Activity Master JVM service. The service owns tenant context, row-level authorization and the reactive database transaction. Use a disposable database with the application's schema and test tenant when verifying those operations.",
                 "<a href=\"https://github.com/GuicedEE/guicedee-wasi-experiment/blob/7358a2e2644aca284162d7d89b14cf6ad49c8cf0/browser/README.md\">Browser client fixture and verified boundaries</a>"));
         content.add(complexityGrid);
