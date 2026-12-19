@@ -1,9 +1,7 @@
 # Activity Master Website
 
-## Web Awesome build assets
+## Hosted Web Awesome
 
-Before generating Angular, place the licensed Web Awesome Pro 3.15.0 `dist-cdn` browser files in
-`src/main/resources/src/assets/webawesome/`. The directory must contain `webawesome.loader.js`
-and `styles/webawesome.css`. Angular copies the bundle to `/webawesome/` in the published site.
-
-Supply the site’s licensed SVGs under `src/main/resources/src/assets/webawesome-icons/`.
+`WebsiteApplication` selects the hosted Web Awesome kit. The browser needs access to
+the kit and its CDN. Keep the old `webawesome/` and `webawesome-icons/` directories
+out of the Angular assets when building from an older checkout.

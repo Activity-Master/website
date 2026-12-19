@@ -1,5 +1,5 @@
 @layer wa-theme-overrides {
-    /* Activity Master's custom brand values from its previous Web Awesome kit. */
+    /* Activity Master's custom brand values for the hosted Web Awesome kit. */
     :root {
         --wa-color-brand-05: #21003d;
         --wa-color-brand-10: #310055;

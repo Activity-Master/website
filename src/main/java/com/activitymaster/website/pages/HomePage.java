@@ -349,7 +349,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         complexityGrid.add(featureCardHtml(
                 "Guiced 2.7.0 browser clients",
                 "A browser client can send a typed request to an Activity Master JVM service. The service owns tenant context, row-level authorization and the reactive database transaction. Use a disposable database with the application's schema and test tenant when verifying those operations.",
-                "<a href=\"https://github.com/GuicedEE/guicedee-wasi-experiment/blob/7358a2e2644aca284162d7d89b14cf6ad49c8cf0/browser/README.md\">Browser client fixture and verified boundaries</a>"));
+                "<a href=\"https://github.com/GuicedEE/WebAssembly/blob/7358a2e2644aca284162d7d89b14cf6ad49c8cf0/browser/README.md\">Browser client example and verified boundaries</a>"));
         content.add(complexityGrid);
 
         var grid = new WaGrid<>();
